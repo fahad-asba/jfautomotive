@@ -1,7 +1,6 @@
 @import "tailwindcss";
 
-/* Palette and type taken from the reference design: deep red accent,
-   warm near-black ink, warm greys and a soft blush tint. */
+/* Palette: deep red accent, warm near-black ink, warm greys and a soft blush tint. */
 @theme inline {
   --color-red: #c90606;
   --color-red-dark: #a30505;

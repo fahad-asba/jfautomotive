@@ -10,9 +10,14 @@ const instrument = Instrument_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Kent ECU Remapping and Car Tuning Dyno Centre | Maidstone | JF Automotive",
+  metadataBase: new URL("https://www.janzperformance.co.uk"),
+  title: {
+    default: "Janz Performance | Garage in Smallfield near Horley, Gatwick & Crawley",
+    template: "%s | Janz Performance",
+  },
   description:
-    "Independent car tuning, ECU remapping, servicing and performance parts in Maidstone, Kent. 50,000+ cars since 2011, proven on our own 4WD rolling road.",
+    "Independent garage in Smallfield, Surrey: car servicing, MOTs, Hunter wheel alignment, tyres, diagnostics, fleet servicing, fabrication and track preparation.",
+  openGraph: { images: ["/img/janz/og-image.jpg"], siteName: "Janz Performance", locale: "en_GB", type: "website" },
 };
 
 export default function RootLayout({

@@ -4,15 +4,19 @@ import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion
 import { useRef, useState } from "react";
 import { Arrow } from "./motion";
 import OpenStatus from "./OpenStatus";
-import { jf, makes } from "@/lib/site";
+import { contact } from "@/lib/site";
 
-const tabs = ["Tuning", "Servicing", "Repairs", "Parts", "Home tuning"];
-
-// Where each tab sends the registration on the live JF site
+// Each tab pre-selects that service in the booking flow
+const tabs: [label: string, service: string][] = [
+  ["Servicing", "Full service"],
+  ["MOT", "MOT"],
+  ["Alignment", "Wheel alignment"],
+  ["Tyres", "Tyres"],
+  ["Repairs", "Mechanical repairs"],
+  ["Track prep", "Performance / track prep"],
+];
 const tabTarget = (tab: number, reg: string) =>
-  tab === 1 || tab === 2
-    ? jf(`/contact/?vehicle_reg=${encodeURIComponent(reg)}`)
-    : jf(`/tuning-parts/?reg=${encodeURIComponent(reg)}`);
+  `/book?service=${encodeURIComponent(tabs[tab][1])}&reg=${encodeURIComponent(reg)}`;
 
 // Seconds the red intro panel takes before the hero content starts animating in.
 export const INTRO = 1.2;
@@ -25,11 +29,6 @@ export default function Hero() {
   const fade = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
   const [tab, setTab] = useState(0);
   const [reg, setReg] = useState("");
-  const [pick, setPick] = useState(false);
-  const [make, setMake] = useState("");
-  const [model, setModel] = useState("");
-  const chosenMake = makes.find((m) => m.name === make);
-  const pickHref = chosenMake?.models.find((m) => m.label === model)?.href ?? chosenMake?.href;
   const reduce = useReducedMotion();
   const d = reduce ? 0 : INTRO;
 
@@ -45,7 +44,7 @@ export default function Hero() {
         <video
           className="h-full w-full object-cover"
           src="/video/hero.mp4"
-          poster="/img/hero-poster.jpg"
+          poster="/img/janz/bmw-m2-workshop.webp"
           autoPlay
           muted
           loop
@@ -83,10 +82,10 @@ export default function Hero() {
           transition={{ delay: d + 0.3, duration: 0.8 }}
           className="mb-auto mt-32 flex flex-wrap items-center gap-3 text-sm"
         >
-          <span className="text-white/70">Independent · Maidstone, Kent · Est. 2011</span>
+          <span className="text-white/70">Independent · Smallfield, near Horley &amp; Gatwick</span>
           <span className="h-3 w-px bg-white/30" />
-          <a href="https://www.google.com/search?q=jf+automotive+reviews" className="flex items-center gap-2 text-white/70 hover:text-white">
-            <span className="text-red">★★★★★</span> 4.8 from 2,200+ reviews
+          <a href={contact.reviews} className="flex items-center gap-2 text-white/70 hover:text-white">
+            <span className="text-red">★★★★★</span> Read our Google reviews
           </a>
           <span className="h-3 w-px bg-white/30" />
           <OpenStatus className="text-white/70" />
@@ -95,9 +94,9 @@ export default function Hero() {
         <div className="grid items-end gap-10 lg:grid-cols-[1.5fr_1fr]">
           <h1 className="text-[clamp(36px,6vw,92px)] font-semibold leading-[1.02] tracking-[-0.03em]">
             {[
-              <>What can we do</>,
+              <>Everyday servicing.</>,
               <>
-                for <span className="text-red">your car?</span>
+                Performance <span className="text-red">expertise.</span>
               </>,
             ].map((line, i) => (
               <span key={i} className="block overflow-hidden whitespace-nowrap pb-[0.06em]">
@@ -117,7 +116,7 @@ export default function Hero() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: d + 0.35, ease: [0.22, 1, 0.36, 1] }}
             >
-              Car tuning, ECU remapping, servicing &amp; performance parts in Kent
+              Servicing, MOTs, Hunter wheel alignment, tyres, fleet work and track preparation in Smallfield, Surrey
             </motion.span>
           </h1>
 
@@ -128,11 +127,11 @@ export default function Hero() {
             className="lg:pb-3"
           >
             <p className="max-w-md text-[17px] leading-relaxed text-white/80">
-              One registration. Pick what you need and we&apos;ll take you straight to it - tuning is only part of what we do.
+              Pick what you need, enter your reg and choose a time. You get a price before we start, and we call before any extra work.
             </p>
 
             <div className="mt-5 flex flex-wrap gap-2">
-              {tabs.map((t, i) => (
+              {tabs.map(([t], i) => (
                 <button
                   key={t}
                   onClick={() => setTab(i)}
@@ -155,7 +154,7 @@ export default function Hero() {
               }}
               className="mt-4 flex items-stretch gap-1.5 rounded-[5px] bg-white p-1.5"
             >
-              <label className="flex flex-1 items-center overflow-hidden rounded-[3px] bg-[#F4F2F2] text-ink ring-1 ring-transparent transition focus-within:ring-red">
+              <label className="flex flex-1 items-center overflow-hidden rounded-[3px] bg-[#F7F5F5] text-ink ring-1 ring-transparent transition focus-within:ring-red">
                 <span className="flex h-full items-center bg-ink px-3 text-[11px] font-bold tracking-wider text-white">UK</span>
                 <input
                   value={reg}
@@ -169,74 +168,23 @@ export default function Hero() {
                 />
               </label>
               <button className="group flex items-center gap-3 rounded-[3px] bg-red py-1.5 pl-5 pr-1.5 font-medium text-white">
-                <span className="hidden sm:inline">Show me</span>
+                <span className="hidden sm:inline">Book now</span>
                 <span className="grid size-10 place-items-center rounded-[3px] bg-white text-red transition-transform duration-300 group-hover:translate-x-0.5">
                   <Arrow className="size-5" />
                 </span>
               </button>
             </form>
-            <button
-              type="button"
-              onClick={() => setPick((p) => !p)}
-              aria-expanded={pick}
-              className="mt-3 text-sm text-white/60 hover:text-white"
-            >
-              No reg to hand? <span className="underline underline-offset-4">Choose make &amp; model</span>
-            </button>
-            <motion.div
-              initial={false}
-              animate={{ height: pick ? "auto" : 0, opacity: pick ? 1 : 0 }}
-              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-              className="overflow-hidden"
-            >
-              <div className="grid grid-cols-2 gap-2 pt-3 sm:grid-cols-[1fr_1fr_auto]">
-                <label className="grid gap-1">
-                  <span className="text-[11px] font-medium uppercase tracking-[0.14em] text-white/60">1 · Make</span>
-                  <select
-                    value={make}
-                    onChange={(e) => {
-                      setMake(e.target.value);
-                      setModel("");
-                    }}
-                    className="h-11 rounded-[4px] bg-white px-3 text-ink"
-                  >
-                    <option value="">Choose make…</option>
-                    {makes.map((m) => (
-                      <option key={m.name}>{m.name}</option>
-                    ))}
-                  </select>
-                </label>
-                <label className="grid gap-1">
-                  <span className="text-[11px] font-medium uppercase tracking-[0.14em] text-white/60">2 · Model</span>
-                  <select
-                    value={model}
-                    onChange={(e) => setModel(e.target.value)}
-                    disabled={!chosenMake || chosenMake.models.length === 0}
-                    className="h-11 rounded-[4px] bg-white px-3 text-ink disabled:bg-white/60 disabled:text-ink/50"
-                  >
-                    <option value="">{chosenMake && chosenMake.models.length === 0 ? "All models" : "Model…"}</option>
-                    {chosenMake?.models.map((m) => (
-                      <option key={m.label}>{m.label}</option>
-                    ))}
-                  </select>
-                </label>
-                <a
-                  href={pickHref ? jf(pickHref) : undefined}
-                  aria-disabled={!pickHref}
-                  className={`col-span-2 flex h-11 items-center justify-center self-end rounded-[4px] px-5 text-sm font-medium sm:col-span-1 ${
-                    pickHref ? "bg-red text-white" : "pointer-events-none bg-white/15 text-white/50"
-                  }`}
-                >
-                  See figures →
-                </a>
-              </div>
-            </motion.div>
+            <p className="mt-3 text-sm text-white/60">
+              Rather talk?{" "}
+              <a href={contact.tel} className="underline underline-offset-4 hover:text-white">Call {contact.phone}</a> or{" "}
+              <a href={contact.whatsapp} className="underline underline-offset-4 hover:text-white">WhatsApp us</a>
+            </p>
           </motion.div>
         </div>
 
         <div className="mt-10 flex flex-wrap items-center justify-between gap-3 border-t border-white/15 pt-5 text-sm text-white/60">
-          <span>50,000+ cars through the workshop since 2011 · our own 4WD rolling road</span>
-          <a href={jf("/finance-options/")} className="hover:text-white">Pay with Klarna · 0% finance options →</a>
+          <span>Hunter wheel alignment · Autel diagnostics · Nankang authorised dealer</span>
+          <a href={contact.ebay} className="hover:text-white">Shop parts on our eBay store →</a>
         </div>
       </motion.div>
     </section>

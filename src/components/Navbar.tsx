@@ -1,11 +1,13 @@
 "use client";
 
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "framer-motion";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
+import Link from "next/link";
 import Logo from "./Logo";
 import OpenStatus from "./OpenStatus";
 import { Arrow } from "./motion";
-import { contact, jf, menu } from "@/lib/site";
+import SocialIcons from "./SocialIcons";
+import { contact, hoursText, jf, menu } from "@/lib/site";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -14,7 +16,6 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
-  const [search, setSearch] = useState(false);
   const [active, setActive] = useState(0);
 
   useMotionValueEvent(scrollY, "change", (y) => {
@@ -28,7 +29,6 @@ export default function Navbar() {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         setOpen(false);
-        setSearch(false);
       }
     };
     window.addEventListener("keydown", onKey);
@@ -46,26 +46,26 @@ export default function Navbar() {
         className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-5"
       >
         <div className="flex items-center justify-between gap-2">
-          <a
-            href="#top"
-            className={`flex items-center gap-3 py-2.5 pl-4 pr-5 transition-shadow ${pill} ${
+          <Link
+            href="/"
+            className={`flex items-center gap-3 rounded-[5px] bg-ink py-2.5 pl-4 pr-5 transition-shadow ${
               scrolled ? "shadow-[0_8px_30px_rgba(20,17,17,0.12)]" : ""
             }`}
           >
-            <Logo className="h-7 w-auto" />
-          </a>
+            <Logo className="h-8 w-auto" />
+          </Link>
 
           <div className="flex items-center gap-2">
             <a href={contact.tel} className={`hidden items-center gap-2 px-4 py-3 text-sm font-medium lg:flex ${pill}`}>
               <PhoneIcon />
               {contact.phone}
             </a>
-            <a href={jf("/finance-options/")} className={`hidden px-4 py-3 text-sm font-medium xl:block ${pill}`}>
-              Pay with Klarna
+            <a href="/fleet-maintenance" className={`hidden px-4 py-3 text-sm font-medium xl:block ${pill}`}>
+              Fleet maintenance
             </a>
-            <button onClick={() => setSearch(true)} aria-label="Search" className={`grid size-12 place-items-center ${pill}`}>
-              <SearchIcon />
-            </button>
+            <a href="/book" className="hidden rounded-[5px] bg-red px-4 py-3 text-sm font-medium text-white sm:block">
+              Book online
+            </a>
             <a href={contact.tel} aria-label="Call us" className={`grid size-12 place-items-center lg:hidden ${pill}`}>
               <PhoneIcon />
             </a>
@@ -85,7 +85,7 @@ export default function Navbar() {
         </div>
       </motion.header>
 
-      {/* Full-screen menu with JF's real site sections */}
+      {/* Full-screen menu with the Janz Performance site sections */}
       <AnimatePresence>
         {open && (
           <motion.div
@@ -100,9 +100,8 @@ export default function Navbar() {
               <div className="flex items-center justify-between gap-3">
                 <Logo className="h-8 w-auto text-white" />
                 <div className="flex items-center gap-2">
-                  <a href={jf("/account/")} className="hidden px-3 py-2 text-sm text-white/70 hover:text-white sm:block">Account</a>
-                  <a href={jf("/basket/")} className="hidden px-3 py-2 text-sm text-white/70 hover:text-white sm:block">Basket</a>
-                  <a href={contact.portal} className="hidden px-3 py-2 text-sm text-white/70 hover:text-white sm:block">Dealer portal</a>
+                  <a href={contact.ebay} className="hidden px-3 py-2 text-sm text-white/70 hover:text-white sm:block">Shop on eBay</a>
+                  <a href={contact.instagram} className="hidden px-3 py-2 text-sm text-white/70 hover:text-white sm:block">Instagram</a>
                   <button
                     onClick={() => setOpen(false)}
                     className="flex items-center gap-2 rounded-[5px] bg-white px-5 py-3 text-[15px] font-medium text-ink"
@@ -124,7 +123,11 @@ export default function Navbar() {
                         type="button"
                         onMouseEnter={() => setActive(i)}
                         onFocus={() => setActive(i)}
-                        onClick={() => setActive(i)}
+                        onClick={() => {
+                          // Desktop: the title opens its section page. Phones: first tap shows the links underneath.
+                          if (window.matchMedia("(min-width: 1024px)").matches) window.location.href = jf(m.href);
+                          else setActive(i);
+                        }}
                         className={`group flex w-full items-center gap-4 py-1 text-left text-[clamp(30px,4vw,54px)] font-semibold leading-[1.1] tracking-tight transition-colors ${
                           active === i ? "text-red" : "text-white hover:text-red"
                         }`}
@@ -190,15 +193,15 @@ export default function Navbar() {
                   </div>
                   <div className="flex flex-wrap gap-2 text-sm">
                     <a href={contact.whatsapp} className="rounded-[4px] border border-white/15 px-3 py-2 hover:border-white">WhatsApp us</a>
-                    <a href={jf("/contact/")} className="rounded-[4px] border border-white/15 px-3 py-2 hover:border-white">Send the reg for a price</a>
-                    <a href={jf("/services/car-servicing-maidstone/")} className="rounded-[4px] border border-white/15 px-3 py-2 hover:border-white">Book a service</a>
+                    <a href="/book" className="rounded-[4px] border border-white/15 px-3 py-2 hover:border-white">Book online</a>
+                    <a href="/fleet-maintenance" className="rounded-[4px] border border-white/15 px-3 py-2 hover:border-white">Fleet maintenance</a>
                   </div>
                   <div>
                     <p className="mb-1 text-sm text-white/40">Find us</p>
                     <a href={contact.directions} className="hover:text-white">{contact.address}</a>
                   </div>
-                  <p className="text-sm">Mon–Fri 8am–5pm · Sat 8am–1pm · Sun closed</p>
-                  <a href={jf("/jfa-dealer-locator/")} className="block text-sm text-white hover:text-red">Not near Maidstone? Find your nearest JFA dealer →</a>
+                  <p className="text-sm">{hoursText} · Weekends closed</p>
+                  <SocialIcons />
                 </motion.div>
               </div>
             </div>
@@ -206,83 +209,7 @@ export default function Navbar() {
         )}
       </AnimatePresence>
 
-      <SearchOverlay open={search} onClose={() => setSearch(false)} />
     </>
-  );
-}
-
-const tries = ["RS21JFA", "P0420", "Golf R", "Milltek", "AdBlue"];
-
-/* Searches the live JF site (cars, parts, case studies, help centre, news). */
-function SearchOverlay({ open, onClose }: { open: boolean; onClose: () => void }) {
-  const [q, setQ] = useState("");
-  const input = useRef<HTMLInputElement>(null);
-  useEffect(() => {
-    if (open) setTimeout(() => input.current?.focus(), 350);
-  }, [open]);
-  const go = (term: string) => {
-    if (term.trim()) window.location.href = `${jf("/")}?s=${encodeURIComponent(term.trim())}`;
-  };
-  return (
-    <AnimatePresence>
-      {open && (
-        <motion.div
-          className="fixed inset-0 z-[70] flex items-start justify-center bg-ink/70 px-4 pt-[14vh] backdrop-blur-sm"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          onClick={onClose}
-        >
-          <motion.div
-            initial={{ y: -30, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            exit={{ y: -20, opacity: 0 }}
-            transition={{ duration: 0.45, ease }}
-            onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-2xl rounded-[6px] bg-white p-6 text-ink shadow-2xl"
-          >
-            <form
-              onSubmit={(e) => {
-                e.preventDefault();
-                go(q);
-              }}
-              className="flex items-center gap-3 border-b-2 border-ink pb-3"
-            >
-              <SearchIcon />
-              <input
-                ref={input}
-                value={q}
-                onChange={(e) => setQ(e.target.value)}
-                placeholder="Search a car, part, fault code…"
-                aria-label="Search the site"
-                className="w-full bg-transparent text-xl focus:outline-none"
-              />
-              <button className="rounded-[4px] bg-red px-4 py-2 font-medium text-white">Go</button>
-            </form>
-            <p className="mt-4 text-sm text-muted">
-              Searches the whole site: cars we tune, parts, case studies, the Help Centre, services and news.
-            </p>
-            <div className="mt-3 flex flex-wrap items-center gap-2 text-sm">
-              <span className="text-muted">Try</span>
-              {tries.map((t) => (
-                <button key={t} onClick={() => go(t)} className="rounded-[3px] border border-line px-3 py-1.5 hover:border-red hover:text-red">
-                  {t}
-                </button>
-              ))}
-            </div>
-          </motion.div>
-        </motion.div>
-      )}
-    </AnimatePresence>
-  );
-}
-
-function SearchIcon() {
-  return (
-    <svg viewBox="0 0 24 24" className="size-5 shrink-0" fill="none" aria-hidden>
-      <circle cx="11" cy="11" r="7" stroke="currentColor" strokeWidth="1.8" />
-      <path d="m20 20-3.5-3.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-    </svg>
   );
 }
 

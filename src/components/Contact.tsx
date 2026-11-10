@@ -3,15 +3,14 @@
 import { useState } from "react";
 import { Arrow, Eyebrow, Reveal, WordReveal } from "./motion";
 import OpenStatus from "./OpenStatus";
-import { contact, jf } from "@/lib/site";
-
-const towns = ["Maidstone", "Medway", "Ashford", "Sittingbourne", "Tonbridge", "Canterbury", "Sevenoaks", "Dartford"];
+import SocialIcons from "./SocialIcons";
+import { areas, contact, hoursText } from "@/lib/site";
 
 const options = [
   { label: "Call", value: contact.phone, href: contact.tel },
+  { label: "Mobile", value: contact.mobile, href: contact.mobileTel },
   { label: "WhatsApp", value: "Message us", href: contact.whatsapp },
   { label: "Email", value: "Email us", href: `mailto:${contact.email}` },
-  { label: "Servicing", value: "Book a service", href: jf("/services/car-servicing-maidstone/") },
 ];
 
 export default function Contact() {
@@ -21,16 +20,16 @@ export default function Contact() {
       <div className="container-x">
         <div className="grid gap-6 md:grid-cols-2 md:items-end">
           <div>
-            <Eyebrow n="12" tone="light">Find us</Eyebrow>
+            <Eyebrow tone="light">Find us</Eyebrow>
             <WordReveal
-              text="Independent, in Maidstone."
+              text="Independent, in Smallfield."
               className="mt-4 text-[clamp(36px,4.6vw,58px)] font-semibold leading-[1.08] tracking-[-0.02em]"
             />
           </div>
           <Reveal className="md:max-w-md md:justify-self-end">
             <p className="text-[17px] leading-relaxed text-white/65">
-              A Kent workshop, not a franchise. Customers travel from right across the UK for our dyno and tuning — and if you&apos;re
-              anywhere in Kent, we&apos;re within about half an hour.
+              Burstow Lodge Business Centre, a short drive from Horley, Gatwick and Crawley. Can&apos;t get to us? Ask about recovery and
+              delivery.
             </p>
           </Reveal>
         </div>
@@ -39,7 +38,7 @@ export default function Contact() {
           {/* Map */}
           <Reveal className="relative min-h-[380px] overflow-hidden rounded-[6px] bg-ink-2">
             <iframe
-              title="JF Automotive on Google Maps"
+              title="Janz Performance on Google Maps"
               src={contact.mapEmbed}
               className="absolute inset-0 h-full w-full grayscale invert-[0.92] hue-rotate-180"
               loading="lazy"
@@ -47,8 +46,8 @@ export default function Contact() {
             />
             <div className="absolute bottom-4 left-4 right-4 flex flex-wrap items-center justify-between gap-3 rounded-[5px] bg-white p-4 text-ink shadow-xl">
               <div>
-                <p className="font-semibold">Unit 31, Bircholt Road, Parkwood Ind. Est.</p>
-                <p className="text-sm text-muted">Maidstone ME15 9GQ · minutes from M20 junction 7</p>
+                <p className="font-semibold">{contact.addressLine1}</p>
+                <p className="text-sm text-muted">{contact.addressLine2}</p>
               </div>
               <a href={contact.directions} className="rounded-[4px] bg-red px-4 py-2.5 text-sm font-medium text-white">
                 Get directions →
@@ -62,11 +61,10 @@ export default function Contact() {
                 <p className="text-sm uppercase tracking-[0.14em] text-white/50">Opening hours</p>
                 <OpenStatus className="text-sm" />
               </div>
-              <dl className="mt-4 grid grid-cols-3 gap-3 text-sm">
+              <dl className="mt-4 grid grid-cols-2 gap-3 text-sm">
                 {[
-                  ["Mon–Fri", "8am – 5pm"],
-                  ["Saturday", "8am – 1pm"],
-                  ["Sunday", "Closed"],
+                  ["Mon–Fri", "9am – 5pm"],
+                  ["Sat & Sun", "Closed"],
                 ].map(([d, h]) => (
                   <div key={d} className="border-l border-white/15 pl-3">
                     <dt className="text-white/50">{d}</dt>
@@ -89,16 +87,16 @@ export default function Contact() {
             </Reveal>
 
             <Reveal delay={0.2} className="rounded-[6px] bg-white p-6 text-ink">
-              <p className="text-[20px] font-semibold">Send the reg for a price</p>
-              <p className="mt-1 text-sm text-muted">We&apos;ll come back with the figures and the price for your exact car.</p>
+              <p className="text-[20px] font-semibold">Book your car in</p>
+              <p className="mt-1 text-sm text-muted">Enter your reg, then choose a service and a time that suits you.</p>
               <form
                 onSubmit={(e) => {
                   e.preventDefault();
-                  if (reg.trim()) window.location.href = jf(`/contact/?vehicle_reg=${encodeURIComponent(reg.trim())}`);
+                  if (reg.trim()) window.location.href = `/book?reg=${encodeURIComponent(reg.trim())}`;
                 }}
                 className="mt-4 flex gap-2"
               >
-                <label className="flex flex-1 items-center overflow-hidden rounded-[4px] bg-[#F4F2F2] ring-1 ring-transparent focus-within:ring-red">
+                <label className="flex flex-1 items-center overflow-hidden rounded-[4px] bg-[#F7F5F5] ring-1 ring-transparent focus-within:ring-red">
                   <span className="flex h-full items-center bg-ink px-3 text-[11px] font-bold tracking-wider text-white">UK</span>
                   <input
                     value={reg}
@@ -110,7 +108,7 @@ export default function Contact() {
                     className="w-full bg-transparent px-3 py-3 font-bold tracking-[0.15em] placeholder:text-ink/40 focus:outline-none"
                   />
                 </label>
-                <button className="rounded-[4px] bg-red px-5 font-medium text-white">Get my price</button>
+                <button className="rounded-[4px] bg-red px-5 font-medium text-white">Book</button>
               </form>
             </Reveal>
           </div>
@@ -118,15 +116,16 @@ export default function Contact() {
 
         <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6">
           <div className="flex flex-wrap gap-2">
-            {towns.map((t) => (
+            {areas.map((t) => (
               <span key={t} className="rounded-[3px] border border-white/15 px-3 py-1.5 text-sm text-white/70">
                 {t}
               </span>
             ))}
           </div>
-          <a href={jf("/jfa-dealer-locator/")} className="text-sm text-white/70 hover:text-white">
-            Not near Maidstone? Find your nearest JFA dealer →
-          </a>
+          <div className="flex items-center gap-4">
+            <span className="text-sm text-white/50">{hoursText}</span>
+            <SocialIcons />
+          </div>
         </div>
       </div>
     </section>

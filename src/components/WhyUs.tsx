@@ -2,25 +2,40 @@
 
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { Counter, Eyebrow, Reveal, WordReveal } from "./motion";
-import { CheckBadge } from "./RealFigures";
+import { Eyebrow, Reveal, WordReveal } from "./motion";
 
 const roof = [
-  "Tuning & remapping",
   "Car servicing",
-  "Repairs & diagnostics",
-  "Performance parts",
-  "Wheel alignment",
-  "Ghost immobiliser",
-  "Gearbox oil change",
-  "Mobile tuning",
-  "Motorhome tuning",
-  "Fleet & taxi tuning",
-  "AdBlue delete",
-  "AdBlue repair",
+  "MOTs",
+  "Hunter wheel alignment",
+  "Tyres",
+  "Diagnostics",
+  "Mechanical repairs",
+  "Air conditioning",
+  "Fleet servicing",
+  "Track preparation",
+  "Fabrication & welding",
+  "Restoration",
+  "Recovery & delivery",
 ];
 
-const thumbs = ["/img/case-1.jpg", "/img/case-2.jpg", "/img/case-3.png", "/img/workshop-1161.jpg"];
+const thumbs = [
+  "/img/janz/bmw-wheel-alignment-ramp.webp",
+  "/img/janz/engine-rebuild.webp",
+  "/img/janz/underside-exhaust.webp",
+  "/img/janz/bmw-nurburgring.webp",
+];
+
+/* Check mark used in the "why us" list. */
+function CheckBadge() {
+  return (
+    <span className="grid size-6 shrink-0 place-items-center rounded-full bg-red text-white">
+      <svg viewBox="0 0 24 24" className="size-3.5" fill="none" aria-hidden>
+        <path d="m5 12 5 5 9-10" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    </span>
+  );
+}
 
 export default function WhyUs() {
   return (
@@ -32,14 +47,14 @@ export default function WhyUs() {
           className="mt-6 max-w-3xl text-[clamp(36px,5vw,64px)] font-semibold leading-[1.08] tracking-[-0.02em]"
         />
         <Reveal className="mt-4 max-w-xl text-white/60">
-          <p>Tuning, servicing, repairs and security — all from the same workshop in Maidstone.</p>
+          <p>Servicing, tyres, alignment, repairs, fabrication and track work, all from one independent workshop in Smallfield.</p>
         </Reveal>
 
         <div className="mt-16 grid gap-5 lg:grid-cols-[1.6fr_0.6fr_1fr]">
           {/* Big card */}
           <Reveal className="relative flex flex-col overflow-hidden rounded-[6px] bg-ink-2 p-7">
             <ul className="space-y-3">
-              {["Independent, not a franchise", "No call centre, no subcontracting", "£2m public liability incl. tuning work"].map((t) => (
+              {["Independent and owner-run, not a franchise", "You get a price before we begin", "We call before carrying out any extra work"].map((t) => (
                 <li key={t} className="flex items-center gap-3 text-[17px]">
                   <CheckBadge />
                   {t}
@@ -69,24 +84,24 @@ export default function WhyUs() {
               <span className="h-px w-10 bg-red" />
               <div className="mt-8">
                 <p className="text-[34px] font-semibold leading-none">
-                  <Counter to={4.8} decimals={1} />
+                  Hunter
                 </p>
-                <p className="mt-2 text-white/60">Google rating</p>
+                <p className="mt-2 text-white/60">Wheel alignment equipment</p>
               </div>
             </Reveal>
             <Reveal delay={0.2} className="flex flex-col justify-between rounded-[6px] bg-ink-2 p-6">
               <span className="h-px w-10 bg-red" />
               <div className="mt-8">
                 <p className="text-[34px] font-semibold leading-none">
-                  <Counter to={50} suffix="k+" />
+                  Autel
                 </p>
-                <p className="mt-2 text-white/60">Cars through the workshop</p>
+                <p className="mt-2 text-white/60">Dealer-level diagnostics</p>
               </div>
             </Reveal>
           </div>
 
           <Reveal delay={0.25} scale={0.92} className="relative min-h-[360px] overflow-hidden rounded-[6px]">
-            <Image src="/img/mclaren-ramp.png" alt="McLaren 720S on the ramp at JF Automotive" fill sizes="(min-width:1024px) 30vw, 100vw" className="object-cover" />
+            <Image src="/img/janz/bmw-m2-workshop.webp" alt="BMW M2 on the alignment ramp at Janz Performance" fill sizes="(min-width:1024px) 30vw, 100vw" className="object-cover" />
           </Reveal>
         </div>
       </div>

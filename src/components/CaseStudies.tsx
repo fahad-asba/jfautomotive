@@ -3,53 +3,54 @@
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { Arrow, ArrowButton, Eyebrow, Reveal, WordReveal } from "./motion";
-import { jf } from "@/lib/site";
+import { contact, jf } from "@/lib/site";
 
-const cases = [
+const work = [
   {
-    img: "/img/case-3.png",
-    title: "Bugatti Veyron: 987 to 1,200bhp",
-    text: "Oakley Design's carbon-bodied Veyron, five days on our dyno, 1,200bhp and 1,584Nm at the end of it.",
-    tag: "Bugatti",
-    href: "/case-studies/bugatti-veyron-tuning/",
+    img: "/img/janz/bmw-wheel-alignment-ramp.webp",
+    title: "Hunter alignment and custom geometry",
+    text: "Road and track alignment set up on the Hunter rig, matched to how the car is actually driven.",
+    tag: "Alignment",
+    href: "/services/wheel-alignment",
   },
   {
-    img: "/img/case-2.jpg",
-    title: "BMW plug-in hybrid tuning",
-    text: "330e, 530e, 545e, X5 45e and i8 — tuning the petrol engine and the hybrid strategy together.",
-    tag: "BMW",
-    href: "/case-studies/bmw-plug-in-hybrid-tuning/",
+    img: "/img/janz/engine-rebuild.webp",
+    title: "Engine and component rebuilds",
+    text: "Mechanical and component restoration, done carefully and put back together properly.",
+    tag: "Restoration",
+    href: "/services/restoration",
   },
   {
-    img: "/img/case-1.jpg",
-    title: "Porsche 991 GT3 tuning and exhaust",
-    text: "A valved exhaust and an ECU tune on the 4.0 flat-six — more mid-range, and the noise it always deserved.",
-    tag: "Porsche",
-    href: "/case-studies/porsche-gt3-991-tuning-and-exhaust/",
+    img: "/img/janz/underside-exhaust.webp",
+    title: "Custom exhausts and fabrication",
+    text: "One-off exhausts, specialist welding and parts made in-house, with dedicated capacity each week.",
+    tag: "Fabrication",
+    href: "/services/fabrication-welding",
   },
 ];
 
+/* Recent work from the workshop gallery on janzperformance.co.uk. */
 export default function CaseStudies() {
   return (
     <section id="work" className="bg-white py-24 sm:py-32">
       <div className="container-x">
         <div className="grid gap-6 md:grid-cols-2 md:items-end">
           <div>
-            <Eyebrow n="06">Recent work</Eyebrow>
+            <Eyebrow>From the workshop</Eyebrow>
             <WordReveal
-              text="Real cars, real figures"
+              text="Recent work"
               className="mt-4 text-[clamp(36px,4.6vw,56px)] font-semibold leading-[1.08] tracking-[-0.02em]"
             />
           </div>
           <Reveal className="md:max-w-sm md:justify-self-end">
             <p className="text-[17px] leading-relaxed text-muted">
-              Every case study is a real car on our dyno: before, after, what we did and what it made.
+              Daily drivers, fleet vans, modified cars and track builds. See more on our gallery and Instagram.
             </p>
           </Reveal>
         </div>
 
         <div className="mt-14 grid gap-6 md:grid-cols-3">
-          {cases.map((c, i) => (
+          {work.map((c, i) => (
             <motion.a
               key={c.title}
               href={jf(c.href)}
@@ -78,10 +79,9 @@ export default function CaseStudies() {
           ))}
         </div>
 
-        <Reveal className="mt-12 flex justify-center">
-          <ArrowButton href={jf("/case-studies/")} variant="dark">
-            View all case studies
-          </ArrowButton>
+        <Reveal className="mt-12 flex flex-wrap justify-center gap-3">
+          <ArrowButton href={jf("/gallery")} variant="dark">View the gallery</ArrowButton>
+          <ArrowButton href={contact.instagram}>Follow on Instagram</ArrowButton>
         </Reveal>
       </div>
     </section>

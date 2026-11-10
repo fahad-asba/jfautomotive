@@ -2,7 +2,7 @@
 
 import { motion, useMotionValueEvent, useScroll } from "framer-motion";
 import { useState } from "react";
-import { contact, jf } from "@/lib/site";
+import { contact } from "@/lib/site";
 
 /* Sticky Call / WhatsApp / Get my price bar on phones, as on the live site.
    Appears once the visitor scrolls past the hero. */
@@ -20,7 +20,7 @@ export default function MobileBar() {
     >
       <a href={contact.tel} className="bg-ink py-4 text-center">Call us</a>
       <a href={contact.whatsapp} className="bg-ink py-4 text-center">WhatsApp</a>
-      <a href={jf("/contact/")} className="bg-red py-4 text-center">Get my price</a>
+      <a href="/book" className="bg-red py-4 text-center">Book online</a>
     </motion.nav>
   );
 }

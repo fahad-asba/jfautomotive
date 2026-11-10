@@ -3,18 +3,17 @@
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { useState } from "react";
-import { Counter, Eyebrow, ScrollFill } from "./motion";
+import { Eyebrow, ScrollFill } from "./motion";
 
 const stats = [
-  { img: "/img/workshop-8.jpg", to: 50000, suffix: "+", label: "Cars tuned", text: "Through the workshop since 2011, from a Fiesta to a Lamborghini." },
-  { img: "/img/case-1.jpg", to: 2200, suffix: "+", label: "Reviews online", text: "Real customers on Google. The full set is there to read." },
-  { img: "/img/workshop-59.jpg", to: 4.8, decimals: 1, suffix: "★", label: "Average rating", text: "Consistent work and honest advice that keeps people coming back." },
-  { img: "/img/gt3-dyno-blue.jpg", to: 2000, suffix: "bhp", label: "In-house 4WD dyno", text: "Our own rolling road proves the numbers before and after." },
+  { img: "/img/janz/bmw-wheel-alignment-ramp.webp", big: "Hunter", label: "Wheel alignment", text: "Hunter alignment equipment for accurate road setups and custom track geometry." },
+  { img: "/img/janz/ferrari-service-car-lift.webp", big: "Autel", label: "Diagnostics", text: "Dealer-level Autel diagnostic scans and electrical fault finding on every make." },
+  { img: "/img/janz/underside-exhaust.webp", big: "Weekly", label: "Fabrication capacity", text: "Dedicated time every week for custom exhausts, specialist welding and one-off parts." },
+  { img: "/img/janz/bmw-nurburgring.webp", big: "Track", label: "Tested on track", text: "Real-world setup experience, from RX-7s to BMWs at the Nürburgring." },
 ];
-
 type Stat = (typeof stats)[number];
 
-/* Photo on the front; on hover the card lifts and flips to a red back with the stat.
+/* Photo on the front; on hover the card lifts and flips to a red back with the detail.
    Tapping toggles it on touch screens. */
 function FlipCard({ s, i }: { s: Stat; i: number }) {
   const [flipped, setFlipped] = useState(false);
@@ -28,7 +27,7 @@ function FlipCard({ s, i }: { s: Stat; i: number }) {
     >
       <motion.button
         type="button"
-        aria-label={`${s.label}: ${s.to}${s.suffix}`}
+        aria-label={`${s.big} ${s.label}`}
         aria-pressed={flipped}
         onHoverStart={() => setFlipped(true)}
         onHoverEnd={() => setFlipped(false)}
@@ -46,7 +45,7 @@ function FlipCard({ s, i }: { s: Stat; i: number }) {
         {/* Back */}
         <div className="absolute inset-0 flex flex-col rounded-[6px] bg-red p-6 text-white [backface-visibility:hidden] [transform:rotateY(180deg)]">
           <p className="text-[44px] font-semibold leading-none tracking-tight">
-            {flipped ? <Counter key="on" to={s.to} decimals={s.decimals} suffix={s.suffix} /> : <span>0</span>}
+            {s.big}
           </p>
           <p className="mt-2 text-lg font-medium">{s.label}</p>
           <div className="mt-auto border-t border-white/40 pt-4">
@@ -65,7 +64,7 @@ export default function About() {
         <Eyebrow n="01">About us</Eyebrow>
         <ScrollFill
           className="mt-8 max-w-5xl text-[clamp(26px,3.4vw,44px)] font-semibold leading-[1.18] tracking-[-0.01em] text-ink"
-          text="An independent workshop in Maidstone since 2011. Every performance job is proven on our own 4WD rolling road, not signed off on a laptop."
+          text="An independent workshop in Smallfield, near Horley and Gatwick. Everyday cars, local business fleets, modified cars and track builds, all looked after by people who genuinely love cars."
         />
 
         <div className="mt-20 grid grid-cols-1 gap-6 pt-6 sm:grid-cols-2 lg:grid-cols-4">

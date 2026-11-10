@@ -3,54 +3,65 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { useState } from "react";
 import { ArrowButton, Eyebrow, WordReveal } from "./motion";
-import { jf } from "@/lib/site";
 
 const faqs = [
   {
-    q: "Where can I get remapping near me in Kent?",
-    a: "We are in Maidstone, a few minutes from junction 7 of the M20, and we cover the whole of Kent — Medway, Ashford, Sittingbourne, Tonbridge, Canterbury, Sevenoaks and Dartford are all within easy reach. If you would rather not travel, our sister company Remaps UK covers the South East with a mobile service and can come to you instead.",
+    q: "Where are you, and which areas do you cover?",
+    a: "We're at Unit 3, Burstow Lodge Business Centre, Rookery Lane, Smallfield RH6 9BD, a short drive from Horley, Gatwick and Crawley. We look after customers across Surrey and West Sussex, and we offer vehicle recovery and delivery if you can't bring the car to us.",
   },
   {
-    q: "How much does a remap cost?",
-    a: "It depends on the engine and what you want from it. Put your registration into the box at the top of this page and the tuning builder will show you the Stage 1, 2 and 3 figures for your exact car along with the price — no phone call needed.",
+    q: "Will I know the price before you start?",
+    a: "Yes. Once we've checked the car over we explain what we found and give you a price before we begin. If anything changes while the car is with us, we call you before carrying out any extra work.",
   },
   {
-    q: "Is remapping safe for my engine?",
-    a: "A properly written map is. We work within the safe limits of the standard hardware, check the car on the ramp first, and run it on the dyno before and after so nothing is guessed. Where a car needs hardware before it can take more power, we say so rather than sell you a Stage 2.",
+    q: "Will servicing with you affect my manufacturer warranty?",
+    a: "No. We service to manufacturer specification with suitable parts and fluids, and you can use an independent garage without affecting your warranty as long as the schedule is followed.",
   },
   {
-    q: "Will a remap affect my warranty or insurance?",
-    a: "A remap will not usually void an entire manufacturer warranty, but it can affect a claim on related components, so check your own terms. You should always tell your insurer about a remap — most will cover it, and not declaring it can invalidate the policy.",
+    q: "Do you look after business fleets?",
+    a: "Yes. We support company cars and light commercial vehicles for local businesses, whether you run a handful of vehicles or need a dependable local garage for regular fleet work. See our fleet maintenance page for details.",
   },
   {
-    q: "Can you tune vans, motorhomes and fleets?",
-    a: "Yes. Vans and Sprinters are a big part of what we do, and we handle motorhomes and fleets and taxis as well — usually for drivability and economy rather than outright power.",
+    q: "Can you set up my car for track days?",
+    a: "Yes. Performance and track preparation is something we're passionate about: Hunter alignment and custom geometry, tyres, brakes, suspension and setup, all done by people who drive on track themselves.",
   },
   {
-    q: "Do you do servicing as well as tuning?",
-    a: "We do. Servicing, repairs, diagnostics, alignment and air-con all happen in the same workshop. Plenty of customers only ever come to us for a service.",
+    q: "How do I book my car in?",
+    a: "Use our online booking to choose a service, drop-off day and time, or call 01342 821026 or WhatsApp 07985 237398. We're open Monday to Friday, 9am to 5pm.",
   },
 ];
 
-export default function Faq() {
+export default function Faq({
+  items = faqs,
+  eyebrow = "FAQ",
+  n = "",
+  intro = "Not sure what your car needs? Tell us what it\u2019s doing and how you use it.",
+  cta = { label: "Book online", href: "/book" },
+}: {
+  items?: { q: string; a: string }[];
+  eyebrow?: string;
+  n?: string;
+  intro?: string;
+  cta?: { label: string; href: string };
+} = {}) {
   const [open, setOpen] = useState(0);
   return (
     <section id="faq" className="bg-white py-24 sm:py-32">
       <div className="container-x grid gap-12 lg:grid-cols-[1fr_1.4fr]">
         <div className="lg:sticky lg:top-28 lg:self-start">
-          <Eyebrow n="09">FAQ</Eyebrow>
+          <Eyebrow n={n || undefined}>{eyebrow}</Eyebrow>
           <WordReveal
             text="Common questions"
             className="mt-4 text-[clamp(34px,4.2vw,52px)] font-semibold leading-[1.08] tracking-[-0.02em]"
           />
-          <p className="mt-4 text-[17px] text-muted">Not sure which stage? Tell us the car and how you drive it.</p>
-          <ArrowButton href={jf("/contact/")} className="mt-8">
-            Ask a technician
+          <p className="mt-4 text-[17px] text-muted">{intro}</p>
+          <ArrowButton href={cta.href} className="mt-8">
+            {cta.label}
           </ArrowButton>
         </div>
 
         <div className="space-y-3">
-          {faqs.map((f, i) => {
+          {items.map((f, i) => {
             const isOpen = open === i;
             return (
               <motion.div

@@ -4,64 +4,48 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import Logo from "./Logo";
 import { ArrowButton, WordReveal } from "./motion";
-import { contact, jf, socials } from "@/lib/site";
+import SocialIcons from "./SocialIcons";
+import { contact, hoursText, jf } from "@/lib/site";
 
 type L = [label: string, href: string];
 const cols: { h: string; l: L[] }[] = [
   {
-    h: "Tuning",
+    h: "Servicing & repairs",
     l: [
-      ["Stage 1, 2 and 3", "/stage-1-2-3-tuning/"],
-      ["Figures for your car", "/tuning-parts/"],
-      ["Gearbox tuning", "/product/gearbox-tuning/"],
-      ["Rolling road sessions", "/rolling-road/"],
-      ["Mobile tuning", "/mobile-tuning-service/"],
-      ["Home tuning tools", "/services/switchable-home-tuning/"],
-      ["Exhaust systems", "/exhaust-system/"],
-      ["Case studies", "/case-studies/"],
-      ["Money-back guarantee", "/knowledge/money-back-guarantee/"],
+      ["Book online", "/book"],
+      ["Car servicing", "/services/car-servicing"],
+      ["MOTs", "/services/mot"],
+      ["Mechanical repairs", "/services/mechanical-repairs"],
+      ["Diagnostics", "/services/vehicle-diagnostics"],
+      ["Air conditioning", "/services/air-conditioning"],
     ],
   },
   {
-    h: "Servicing and repairs",
+    h: "Wheels & performance",
     l: [
-      ["Car servicing", "/services/car-servicing-maidstone/"],
-      ["Repairs and diagnostics", "/services/car-servicing-maidstone/repairs/"],
-      ["AdBlue and DPF", "/adblue-delete-and-removal/"],
-      ["Gearbox oil change", "/services/car-servicing-maidstone/gearbox-oil-change/"],
-      ["Air-con regas", "/car-air-con-regas-maidstone/"],
-      ["Wheel alignment", "/services/car-servicing-maidstone/wheel-alignment/"],
-      ["Ghost immobiliser", "/services/autowatch-ghost-immobiliser/"],
-      ["Motorhome tuning", "/services/motorhome-tuning/"],
-      ["Fleet and taxi tuning", "/services/fleet-tuning/"],
-      ["Warranty plans", "/services/warranty/"],
+      ["Wheel alignment", "/services/wheel-alignment"],
+      ["Tyres", "/services/tyres"],
+      ["Performance & track", "/services/performance-track-preparation"],
+      ["Fabrication & welding", "/services/fabrication-welding"],
+      ["Restoration", "/services/restoration"],
     ],
   },
   {
-    h: "Help",
+    h: "Fleet",
     l: [
-      ["Knowledge centre", "/knowledge/"],
-      ["Fault code lookup", "/knowledge/fault-code-lookup/"],
-      ["Finance", "/bumper-finance/"],
-      ["Refer a friend", "/my-referral-code/"],
-      ["Delivery", "/delivery/"],
-      ["Returns", "/returns/"],
-      ["Complaints", "/complaints/"],
-      ["News", "/news/"],
-      ["About us", "/about/"],
-      ["Contact", "/contact/"],
+      ["Fleet maintenance", "/fleet-maintenance"],
+      ["Book a fleet vehicle", "/book?service=Fleet%20vehicle"],
+      ["Recovery & delivery", "/services/vehicle-recovery"],
     ],
   },
   {
-    h: "Trade",
+    h: "Janz Performance",
     l: [
-      ["Tuning file service", "/dealers/tuning-file-service/"],
-      ["File prices", "/dealers/chip-tuning-file-prices/"],
-      ["Tools we supply", "/dealers/chip-tuning-tools/"],
-      ["Dealer portal", "https://portal.jfautomotive.co.uk"],
-      ["Find a dealer", "/jfa-dealer-locator/"],
-      ["Become a dealer", "/dealers/tuning-files-contact/"],
-      ["All trade services", "/dealers/"],
+      ["About us", "/about-us"],
+      ["Gallery", "/gallery"],
+      ["Shop on eBay", "https://www.ebay.co.uk/str/martsparts17"],
+      ["Contact us", "/contact-us"],
+      ["Privacy notice", "/privacy"],
     ],
   },
 ];
@@ -72,16 +56,16 @@ export default function Footer() {
       {/* CTA band */}
       <div className="container-x py-24">
         <div className="relative overflow-hidden rounded-[8px] bg-red px-6 py-16 text-white sm:px-14">
-          <Image src="/img/hero-poster.jpg" alt="" fill sizes="100vw" className="object-cover opacity-20 mix-blend-multiply" />
+          <Image src="/img/janz/bmw-nurburgring.webp" alt="" fill sizes="100vw" className="object-cover opacity-20 mix-blend-multiply" />
           <div className="relative grid gap-8 md:grid-cols-[1.5fr_1fr] md:items-end">
             <WordReveal
-              text="Stage 1, 2 and 3 figures and the price for your exact engine."
+              text="Everyday servicing. Performance expertise."
               className="text-[clamp(32px,4.4vw,56px)] font-semibold leading-[1.08] tracking-[-0.02em]"
             />
             <div className="md:justify-self-end">
-              <p className="mb-5 text-white/80">30-day money back guarantee on Stage 1.</p>
-              <ArrowButton href={jf("/tuning-parts/")} variant="white">
-                Get my price
+              <p className="mb-5 text-white/80">A price before we start. A call before any extra work.</p>
+              <ArrowButton href="/book" variant="white">
+                Book online
               </ArrowButton>
             </div>
           </div>
@@ -93,36 +77,19 @@ export default function Footer() {
           <div>
             <Logo className="h-12 w-auto text-white" />
             <p className="mt-6 max-w-sm text-white/60">
-              Independent tuning, servicing and repairs in Maidstone since 2011. Our own 2,000bhp 4WD rolling road and over 50,000 cars through the
-              workshop, with £2 million public liability cover that includes tuning and modification work.
+              Independent servicing, repairs, tyres, alignment, fleet and performance work in Smallfield, near Horley, Gatwick and Crawley.
             </p>
             <div className="mt-6 space-y-1">
               <a href={contact.tel} className="block text-xl font-medium hover:text-red">{contact.phone}</a>
+              <a href={contact.mobileTel} className="block text-white/70 hover:text-red">Mobile / WhatsApp {contact.mobile}</a>
               <a href={`mailto:${contact.email}`} className="block text-white/70 hover:text-red">{contact.email}</a>
               <a href={contact.directions} className="block pt-2 text-sm text-white/50 hover:text-white">{contact.address} · Get directions →</a>
             </div>
-            <dl className="mt-6 grid max-w-sm grid-cols-3 gap-3 text-sm">
-              {[
-                ["Mon–Fri", "8:00am – 5:00pm"],
-                ["Saturday", "8:00am – 1:00pm"],
-                ["Sunday", "Closed"],
-              ].map(([d, h]) => (
-                <div key={d}>
-                  <dt className="text-white/40">{d}</dt>
-                  <dd className="text-white/80">{h}</dd>
-                </div>
-              ))}
-            </dl>
+            <p className="mt-6 text-sm text-white/80">{hoursText} · Weekends closed</p>
             <a href={contact.reviews} className="mt-6 block text-sm hover:text-white">
-              <span className="text-red">★★★★★</span> 4.8 on Google · 2,200+ reviews online
+              <span className="text-red">★★★★★</span> Read our Google reviews
             </a>
-            <div className="mt-6 flex flex-wrap gap-2">
-              {socials.map((so) => (
-                <a key={so.label} href={so.href} className="rounded-[3px] border border-white/15 px-3 py-1.5 text-xs text-white/70 hover:border-white hover:text-white">
-                  {so.label}
-                </a>
-              ))}
-            </div>
+            <SocialIcons className="mt-6" />
           </div>
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-4">
             {cols.map((c) => (
@@ -143,16 +110,13 @@ export default function Footer() {
         </div>
 
         <div className="container-x flex flex-wrap items-center gap-6 border-t border-white/10 py-6">
-          <span className="relative h-12 w-11 rounded-[3px] bg-white">
-            <Image src="/img/sema.png" alt="SEMA member" fill sizes="44px" className="object-contain p-1" />
+          <span className="relative h-10 w-36 rounded-[3px] bg-white">
+            <Image src="/img/janz/Hunter-Engineering-Logo.png" alt="Hunter Engineering" fill sizes="144px" className="object-contain" />
           </span>
-          <a href={jf("/finance-options/")} className="relative h-8 w-16 rounded-[3px] bg-white">
-            <Image src="/img/klarna.png" alt="Pay with Klarna" fill sizes="64px" className="object-contain p-1" />
-          </a>
-          <a href={jf("/finance-options/")} className="relative h-8 w-16 rounded-[3px] bg-white">
-            <Image src="/img/paypal.png" alt="PayPal Pay Later" fill sizes="64px" className="object-contain p-1" />
-          </a>
-          <p className="text-sm text-white/50">£2 million public liability cover, including tuning and modification work.</p>
+          <span className="relative h-10 w-36">
+            <Image src="/img/janz/nankang-logo-white-v2.png" alt="Nankang Tyres authorised dealer" fill sizes="144px" className="object-contain" />
+          </span>
+          <p className="text-sm text-white/50">Hunter wheel alignment · Autel diagnostics · Nankang authorised dealer</p>
         </div>
 
         <div className="overflow-hidden">
@@ -161,18 +125,17 @@ export default function Footer() {
             whileInView={{ y: "0%", opacity: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
-            className="select-none whitespace-nowrap text-center text-[13.5vw] font-bold uppercase leading-[0.8] tracking-[-0.04em] text-white/[0.06]"
+            className="select-none whitespace-nowrap text-center text-[11.5vw] font-bold uppercase leading-[0.8] tracking-[-0.04em] text-white/[0.06]"
           >
-            JF Automotive
+            Janz Performance
           </motion.p>
         </div>
 
         <div className="container-x flex flex-col items-center justify-between gap-3 border-t border-white/10 py-6 pb-20 text-sm text-white/50 sm:flex-row md:pb-6">
-          <p>© 2026 JF Automotive Ltd</p>
+          <p>© 2026 Janz Performance</p>
           <div className="flex gap-5">
-            <a href={jf("/terms-and-conditions-of-sale/")} className="hover:text-white">Terms</a>
-            <a href={jf("/privacy-and-cookies-policy/")} className="hover:text-white">Privacy and cookies</a>
-            <a href={jf("/sitemap/")} className="hover:text-white">Sitemap</a>
+            <a href={jf("/privacy")} className="hover:text-white">Privacy notice</a>
+            <a href={jf("/contact-us")} className="hover:text-white">Contact</a>
           </div>
         </div>
       </div>

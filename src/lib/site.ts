@@ -1,239 +1,158 @@
-/* All JF Automotive content and real page links, taken from jfautomotive.co.uk.
-   Relative paths are resolved against the live site with `jf()`. */
+import type { IconName } from "@/components/icons";
 
-export const JF = "https://jfautomotive.co.uk";
-export const jf = (path: string) => (path.startsWith("http") || path.startsWith("tel:") || path.startsWith("mailto:") ? path : JF + path);
+/* All Janz Performance content, taken from janzperformance.co.uk. */
+
+export const SITE_URL = "https://www.janzperformance.co.uk";
+
+/* Every page now lives in this project, so relative paths stay local.
+   Kept as a helper so external links (http, tel:, mailto:) and local paths go through one place. */
+export const jf = (path: string) => path;
 
 export const contact = {
-  phone: "01622 321500",
-  tel: "tel:+441622321500",
-  whatsapp: "https://wa.me/441622321500",
-  email: "sales@jfautomotive.co.uk",
-  address: "Unit 31 Integra, Parkwood Industrial Estate, Bircholt Road, Maidstone, Kent ME15 9GQ",
-  directions: "https://www.google.com/maps/dir/?api=1&destination=51.2355911,0.5622108",
-  mapEmbed: "https://www.google.com/maps?q=51.2355911,0.5622108&z=14&output=embed",
-  reviews: "https://www.google.com/search?q=jf+automotive+reviews",
-  portal: "https://portal.jfautomotive.co.uk",
+  name: "Janz Performance",
+  tagline: "Everyday servicing. Performance expertise.",
+  phone: "01342 821026",
+  tel: "tel:+441342821026",
+  mobile: "07985 237398",
+  mobileTel: "tel:+447985237398",
+  whatsapp: "https://wa.me/447985237398?text=Hi%20Janz%20Performance%2C%20I%27d%20like%20to%20ask%20about%20a%20job.",
+  email: "janzperformance@hotmail.com",
+  address: "Unit 3, Burstow Lodge Business Centre, Rookery Lane, Smallfield RH6 9BD",
+  addressLine1: "Unit 3, Burstow Lodge Business Centre",
+  addressLine2: "Rookery Lane, Smallfield RH6 9BD",
+  directions: "https://www.google.com/maps/dir/?api=1&destination=Burstow+Lodge+Business+Centre+Rookery+Lane+Smallfield+RH6+9BD",
+  mapEmbed: "https://www.google.com/maps?q=Burstow+Lodge+Business+Centre,+Rookery+Lane,+Smallfield,+RH6+9BD&z=14&output=embed",
+  reviews: "https://www.google.com/search?q=janz+performance+reviews#lrd=0x4875fb887d376051:0x8e1fc449d04b1df9,1,,,,",
+  ebay: "https://www.ebay.co.uk/str/martsparts17",
+  instagram: "https://www.instagram.com/janzperformance/",
 };
 
-/* Opening hours in UK time; [open, close] in hours, null = closed. Index 0 = Sunday. */
-export const hours: ([number, number] | null)[] = [null, [8, 17], [8, 17], [8, 17], [8, 17], [8, 17], [8, 13]];
+export const areas = ["Smallfield", "Horley", "Gatwick", "Crawley", "Surrey"];
 
-export const socials = [
-  { label: "Facebook", href: "https://www.facebook.com/jfautomotive" },
-  { label: "Instagram", href: "https://www.instagram.com/jfautomotive/" },
-  { label: "YouTube", href: "https://www.youtube.com/user/JFAutomotiveltd/videos?view=0" },
-  { label: "TikTok", href: "https://www.tiktok.com/@jfautomotive?lang=en" },
-  { label: "LinkedIn", href: "https://www.linkedin.com/company/jf-automotive/" },
-  { label: "X", href: "https://twitter.com/JFAutomotive" },
+/* Opening hours in UK time; [open, close] in hours, null = closed. Index 0 = Sunday. */
+export const hours: ([number, number] | null)[] = [null, [9, 17], [9, 17], [9, 17], [9, 17], [9, 17], null];
+export const hoursText = "Monday–Friday, 9am–5pm";
+
+export const socials: { label: string; href: string; icon: "instagram" | "whatsapp" | "ebay" | "google" }[] = [
+  { label: "Instagram", href: contact.instagram, icon: "instagram" },
+  { label: "WhatsApp", href: contact.whatsapp, icon: "whatsapp" },
+  { label: "eBay store", href: contact.ebay, icon: "ebay" },
+  { label: "Google reviews", href: contact.reviews, icon: "google" },
 ];
 
 type L = { label: string; href: string };
 
+/* The 12 services on the live site, with their real page links. */
+export const services: { title: string; text: string; icon: IconName; href: string }[] = [
+  { title: "Car servicing", text: "Interim, full and major servicing to manufacturer specification.", icon: "wrench", href: "/services/car-servicing" },
+  { title: "MOTs", text: "MOT preparation, repairs and test arrangements.", icon: "mot", href: "/services/mot" },
+  { title: "Wheel alignment", text: "Hunter wheel alignment and custom geometry setups.", icon: "align", href: "/services/wheel-alignment" },
+  { title: "Tyres", text: "Road, performance and track tyres, fitting, balancing and TPMS.", icon: "tyre", href: "/services/tyres" },
+  { title: "Diagnostics", text: "Autel diagnostic scans and electrical fault finding.", icon: "diag", href: "/services/vehicle-diagnostics" },
+  { title: "Mechanical repairs", text: "Brakes, suspension, clutches and engine work.", icon: "clutch", href: "/services/mechanical-repairs" },
+  { title: "Air conditioning", text: "Air conditioning service, regas and repair.", icon: "snow", href: "/services/air-conditioning" },
+  { title: "Fleet servicing", text: "Company cars and light commercial vehicles kept working.", icon: "van", href: "/fleet-maintenance" },
+  { title: "Performance & track", text: "Performance upgrades, setup and track preparation.", icon: "gauge", href: "/services/performance-track-preparation" },
+  { title: "Fabrication & welding", text: "Custom exhausts, specialist welding and one-off parts.", icon: "weld", href: "/services/fabrication-welding" },
+  { title: "Restoration", text: "Mechanical and component restoration.", icon: "restore", href: "/services/restoration" },
+  { title: "Recovery & delivery", text: "Vehicle recovery and delivery to and from the workshop.", icon: "tow", href: "/services/vehicle-recovery" },
+];
+
 export const menu: { title: string; href: string; links: L[] }[] = [
   {
-    title: "Tuning",
-    href: "/tuning-parts/",
-    links: [
-      { label: "Figures for your car", href: "/tuning-parts/" },
-      { label: "Stage 1, 2 and 3", href: "/stage-1-2-3-tuning/" },
-      { label: "Car remapping", href: "/car-remapping/" },
-      { label: "All makes we tune", href: "/vehicle-hub/" },
-      { label: "Rolling road sessions", href: "/rolling-road/" },
-      { label: "Mobile tuning", href: "/mobile-tuning-service/" },
-      { label: "Find a dealer near you", href: "/jfa-dealer-locator/" },
-      { label: "Gearbox tuning", href: "/product/gearbox-tuning/" },
-      { label: "Motorhome tuning", href: "/services/motorhome-tuning/" },
-      { label: "Fleet and taxi tuning", href: "/services/fleet-tuning/" },
-      { label: "USA tuning", href: "/usa-ecu-remapping-tuning-services/" },
-      { label: "AdBlue delete", href: "/adblue-delete-and-removal/" },
-      { label: "Home tuning tools", href: "/services/switchable-home-tuning/" },
-      { label: "Adaptive tuning box", href: "/case-studies/jfa-speed-buster/" },
-      { label: "Exhaust systems", href: "/exhaust-system/" },
-    ],
-  },
-  {
     title: "Servicing & repairs",
-    href: "/services/car-servicing-maidstone/",
+    href: "/services",
     links: [
-      { label: "Car servicing", href: "/services/car-servicing-maidstone/" },
-      { label: "Gearbox oil change", href: "/services/car-servicing-maidstone/gearbox-oil-change/" },
-      { label: "Air-con regas", href: "/car-air-con-regas-maidstone/" },
-      { label: "Wheel alignment", href: "/services/car-servicing-maidstone/wheel-alignment/" },
-      { label: "Repairs and diagnostics", href: "/services/car-servicing-maidstone/repairs/" },
-      { label: "AdBlue repair", href: "/adblue-delete-and-removal/" },
-      { label: "Ghost immobiliser", href: "/services/autowatch-ghost-immobiliser/" },
-      { label: "Warranty plans", href: "/services/warranty/" },
-      { label: "Paint protection film", href: "/rgva/paint-protection-film/" },
-      { label: "Paintless dent removal", href: "/paintless-dent-removal/" },
-      { label: "All our services", href: "/services/" },
+      { label: "Book online", href: "/book" },
+      { label: "Car servicing", href: "/services/car-servicing" },
+      { label: "MOTs", href: "/services/mot" },
+      { label: "Mechanical repairs", href: "/services/mechanical-repairs" },
+      { label: "Diagnostics & fault finding", href: "/services/vehicle-diagnostics" },
+      { label: "Air conditioning", href: "/services/air-conditioning" },
+      { label: "All services", href: "/services" },
     ],
   },
   {
-    title: "Parts & exhausts",
-    href: "/tuning-parts/",
+    title: "Wheels & tyres",
+    href: "/services/wheel-alignment",
     links: [
-      { label: "Exhaust systems", href: "/exhaust-system/" },
-      { label: "Alloy wheels", href: "/alloy-wheels/" },
-      { label: "Suspension", href: "/product-category/suspension/" },
-      { label: "Induction kits", href: "/product-category/induction-kit/" },
-      { label: "Air filters", href: "/product-category/air-filters/" },
-      { label: "Intercoolers", href: "/product-category/intercooler/" },
-      { label: "Brakes", href: "/product-category/brakes/" },
-      { label: "Gauges", href: "/product-category/gauges/" },
-      { label: "Hoses and pipework", href: "/product-category/hoses/" },
-      { label: "Exhaust valve modules", href: "/product-category/exhaust-modules/" },
-      { label: "EV products", href: "/product-category/ev-products/" },
-      { label: "Finance options", href: "/finance-options/" },
+      { label: "Hunter wheel alignment", href: "/services/wheel-alignment" },
+      { label: "Custom geometry setups", href: "/services/wheel-alignment" },
+      { label: "Road & track tyres", href: "/services/tyres" },
+      { label: "TPMS & puncture repair", href: "/services/tyres" },
     ],
   },
   {
-    title: "Help centre",
-    href: "/knowledge/",
+    title: "Performance",
+    href: "/services/performance-track-preparation",
     links: [
-      { label: "Common questions", href: "/knowledge/topic/common-questions/" },
-      { label: "How your car will drive", href: "/knowledge/topic/driveability/" },
-      { label: "Sound and character", href: "/knowledge/topic/sound/" },
-      { label: "Fault code lookup", href: "/knowledge/fault-code-lookup/" },
-      { label: "30-day money-back guarantee", href: "/knowledge/money-back-guarantee/" },
-      { label: "Dealer troubleshooting", href: "/knowledge/topic/dealer-troubleshooting/" },
-      { label: "All 60 articles", href: "/knowledge/" },
+      { label: "Performance & track prep", href: "/services/performance-track-preparation" },
+      { label: "Fabrication & welding", href: "/services/fabrication-welding" },
+      { label: "Restoration", href: "/services/restoration" },
+      { label: "Shop parts on eBay", href: contact.ebay },
+    ],
+  },
+  {
+    title: "Fleet",
+    href: "/fleet-maintenance",
+    links: [
+      { label: "Fleet maintenance", href: "/fleet-maintenance" },
+      { label: "Book a fleet vehicle", href: "/book?service=Fleet%20vehicle" },
+      { label: "Recovery & delivery", href: "/services/vehicle-recovery" },
     ],
   },
   {
     title: "About",
-    href: "/about/",
+    href: "/about-us",
     links: [
-      { label: "About us", href: "/about/" },
-      { label: "Meet the team", href: "/meet-the-team/" },
-      { label: "Our rolling road", href: "/rolling-road/" },
-      { label: "Reviews", href: "/reviews/" },
-      { label: "News", href: "/news/" },
-      { label: "Contact us", href: "/contact/" },
-      { label: "Jobs at JFA", href: "/jobs-at-jfautomotive/" },
-    ],
-  },
-  {
-    title: "Trade & dealers",
-    href: "/dealers/",
-    links: [
-      { label: "Tuning file service", href: "/dealers/tuning-file-service/" },
-      { label: "File prices", href: "/dealers/chip-tuning-file-prices/" },
-      { label: "Tools we supply", href: "/dealers/chip-tuning-tools/" },
-      { label: "Dealer portal", href: "https://portal.jfautomotive.co.uk" },
-      { label: "Become a dealer", href: "/dealers/tuning-files-contact/" },
-      { label: "Dealer troubleshooting", href: "/knowledge/" },
+      { label: "About us", href: "/about-us" },
+      { label: "Gallery", href: "/gallery" },
+      { label: "Google reviews", href: contact.reviews },
+      { label: "Contact us", href: "/contact-us" },
+      { label: "Privacy notice", href: "/privacy" },
     ],
   },
 ];
 
-const S = "/services/car-servicing-maidstone/";
-export const servicingMakes: L[] = [
-  { label: "Abarth", href: S + "abarth-servicing/" },
-  { label: "Audi", href: S + "audi-service-maidstone/" },
-  { label: "BMW", href: S + "bmw-servicing-maidstone/" },
-  { label: "Cupra", href: S + "cupra-service/" },
-  { label: "Jaguar", href: S + "jaguar-service/" },
-  { label: "Land Rover", href: S + "land-rover-service/" },
-  { label: "McLaren", href: S + "mclaren-service/" },
-  { label: "Mercedes", href: S + "mercedes-benz-servicing-maidstone/" },
-  { label: "Mini", href: S + "mini-service/" },
-  { label: "Porsche", href: S + "porsche-service/" },
-  { label: "Seat", href: S + "seat-service/" },
-  { label: "Skoda", href: S + "skoda-service/" },
-  { label: "Tesla", href: S + "tesla-service/" },
-  { label: "Toyota", href: S + "toyota-service/" },
-  { label: "VW", href: S + "vw-servicing-maidstone/" },
+/* ---------- Added sections: parts strip, products, partners, booking ---------- */
+
+/* Parts that scroll under the hero banner. */
+export const partsStrip: { label: string; icon: IconName }[] = [
+  { label: "Brake discs & pads", icon: "brake" },
+  { label: "Engine oil", icon: "oil" },
+  { label: "Oil & air filters", icon: "filter" },
+  { label: "Batteries", icon: "battery" },
+  { label: "Exhaust systems", icon: "exhaust" },
+  { label: "Clutch kits", icon: "clutch" },
+  { label: "Timing belts", icon: "belt" },
+  { label: "Suspension", icon: "suspension" },
+  { label: "Road & track tyres", icon: "tyre" },
+  { label: "Wiper blades", icon: "wiper" },
+  { label: "Bulbs", icon: "bulb" },
+  { label: "Brake fluid", icon: "drop" },
 ];
 
-export const popular: (L & { logo: string; note: string })[] = [
-  { label: "VW Golf Mk8 R", href: "/case-studies/vw-golf-mk8-r-ecu-remap-and-tuning/", logo: "volkswagen-logo-e1713193518572.png", note: "EA888.4 2.0 TSI" },
-  { label: "BMW M3 G80", href: "/case-studies/bmw-m3-g80-tuning/", logo: "bmw-logo-e1713257110767.png", note: "S58 twin-turbo" },
-  { label: "Audi RS3 8Y", href: "/case-studies/audi-rs3-8y-2020/", logo: "audi-logo.png", note: "2.5 TFSI five-cylinder" },
-  { label: "Toyota GR Yaris", href: "/case-studies/toyota-yaris-gr-1-6t-2020/", logo: "toyota-logo-e1713257400861.png", note: "G16E-GTS 1.6T" },
+/* Regular, always-in-stock products. PLACEHOLDER names and prices: confirm with Martin. */
+export const products: { name: string; note: string; price: string; icon: IconName; tag?: string }[] = [
+  { name: "Fully synthetic engine oil 5L", note: "Manufacturer-approved grades", price: "£39.99", icon: "oil", tag: "Best seller" },
+  { name: "Service filter kit", note: "Oil, air, cabin and fuel filters", price: "£29.99", icon: "filter" },
+  { name: "Brake pads (axle set)", note: "Road and fast-road compounds", price: "£34.99", icon: "brake" },
+  { name: "Brake discs (pair)", note: "Coated, vented and solid", price: "£59.99", icon: "brake" },
+  { name: "Nankang tyres", note: "Road, performance and track: authorised dealer", price: "£69.99", icon: "tyre", tag: "Authorised dealer" },
+  { name: "Car battery", note: "Standard, AGM and EFB", price: "£89.99", icon: "battery" },
+  { name: "Wiper blades (pair)", note: "Flat aero blades, all sizes", price: "£19.99", icon: "wiper" },
+  { name: "Bulb kit", note: "Headlight, indicator and brake bulbs", price: "£9.99", icon: "bulb" },
 ];
 
-/* Makes with their logo, tuning page and the models JF has case studies for. */
-export const makes: { name: string; logo: string; href: string; models: L[] }[] = [
-  { name: "Abarth", logo: "abarth-logo-e1713257044605.png", href: "/tuning-part/abarth/", models: [
-    { label: "124", href: "/case-studies/abarth-124-tuning/" },
-    { label: "260BHP Conversion", href: "/case-studies/jfa260/" },
-    { label: "500 / 595 / 695", href: "/abarth-tuning/" },
-  ] },
-  { name: "Alfa Romeo", logo: "alfa-romeo-logo-e1713257003679.png", href: "/tuning-part/alfa-romeo/", models: [
-    { label: "Giulia Quadrifoglio", href: "/case-studies/alfa-romeo-guilia-quadrifoglio-tuning/" },
-    { label: "Stelvio", href: "/case-studies/stelvio-n-ring/" },
-  ] },
-  { name: "Audi", logo: "audi-logo.png", href: "/tuning-part/audi/", models: [
-    { label: "S-Tronic Gearbox Tune", href: "/case-studies/vag-dsg-s-tronic-tuning/" },
-    { label: "S3 8Y", href: "/case-studies/vw-golf-mk8-r-ecu-remap-and-tuning/" },
-    { label: "R8 4S Gen 2/3", href: "/case-studies/audi-r8-v10-4s-2015-2019-engine-ecu-remapping-tuning/" },
-    { label: "RS3 8V (2015-2017)", href: "/case-studies/audi-rs3-8v-2015-2017/" },
-    { label: "RS3 8V (2017-2019)", href: "/case-studies/audi-rs3-8v-2017/" },
-    { label: "RS3 8Y (2020-On)", href: "/case-studies/audi-rs3-8y-2020/" },
-    { label: "RS4 B9 (2018-On)", href: "/case-studies/audi-rs4-rs5-tuning-ecu-remapping/" },
-    { label: "RS6 / RS7 C7 (2010-2018)", href: "/case-studies/audi-rs6-rs7-c7-2011-2018/" },
-    { label: "RS6 / RS7 C8 (2019-On)", href: "/case-studies/audi-rs6-rs7-c8-2019/" },
-    { label: "SQ5 3.0 TFSI", href: "/case-studies/audi-sq5-tuning/" },
-  ] },
-  { name: "Bentley", logo: "bentley-logo.png", href: "/tuning-part/bentley/", models: [] },
-  { name: "BMW", logo: "bmw-logo-e1713257110767.png", href: "/tuning-part/bmw/", models: [
-    { label: "DCT / ZF Gearbox Tune", href: "/services/xhp-gearbox-tuning/" },
-    { label: "335d FXX", href: "/case-studies/bmw-335d-tuning/" },
-    { label: "650i F1X", href: "/case-studies/bmw-650i-tuning/" },
-    { label: "M135i & M235i F2X", href: "/case-studies/bmw-m135i-m235i-2013-2021/" },
-    { label: "M140i & M240i F2X", href: "/case-studies/bmw-m140i-m240i-f2x-2013-2021/" },
-    { label: "M3 F80 / M4 F32", href: "/case-studies/bmw-m3-m4-ecu-remapping/" },
-    { label: "M3 / M4 G8X", href: "/case-studies/bmw-m3-g80-tuning/" },
-    { label: "M5 F90", href: "/case-studies/bmw-m5-f90-m139-2019/" },
-  ] },
-  { name: "Bugatti", logo: "bugatti-logo.png", href: "/tuning-part/bugatti/", models: [{ label: "Veyron", href: "/case-studies/bugatti-veyron-tuning/" }] },
-  { name: "Cupra", logo: "cupra-logo.jpg", href: "/tuning-part/cupra/", models: [
-    { label: "DSG Gearbox Tune", href: "/case-studies/vag-dsg-s-tronic-tuning/" },
-    { label: "Leon IV", href: "/case-studies/vw-golf-mk8-r-ecu-remap-and-tuning/" },
-  ] },
-  { name: "Ferrari", logo: "ferrari-logo.png", href: "/tuning-part/ferrari/", models: [] },
-  { name: "Ford", logo: "ford-logo.png", href: "/tuning-part/ford/", models: [
-    { label: "Transit (2021-On)", href: "/case-studies/ford-transit-2021-on-siemens-sid212/" },
-    { label: "Ranger (2021-On)", href: "/case-studies/ford-transit-2021-on-siemens-sid212/" },
-  ] },
-  { name: "Lamborghini", logo: "lamborghini-logo.png", href: "/tuning-part/lamborghini/", models: [
-    { label: "Lamborghini Tuning", href: "/case-studies/lamborghini-ecu-remapping/" },
-    { label: "Urus Exhaust", href: "/case-studies/lamborghini-urus-quicksilver-exhaust/" },
-  ] },
-  { name: "Land Rover", logo: "land-rover-logo-1-e1713257782827.png", href: "/tuning-part/land-rover/", models: [
-    { label: "Defender (2019-On)", href: "/case-studies/land-rover-hybrid-stage-1-tune/" },
-  ] },
-  { name: "McLaren", logo: "mclaren-logo.png", href: "/tuning-part/mclaren/", models: [
-    { label: "570S", href: "/case-studies/mclaren-570s-tuning/" },
-    { label: "675LT", href: "/case-studies/mclaren-ecu-remapping-2/" },
-    { label: "720S", href: "/case-studies/mclaren-720s-tuning-and-quicksilver-exhaust/" },
-  ] },
-  { name: "Mercedes", logo: "mercedes-benz-logo-e1713257437848.png", href: "/tuning-part/mercedes/", models: [
-    { label: "AMG GT C/S/R", href: "/case-studies/mercedes-amg-gt-2017" },
-    { label: "E63 AMG", href: "/case-studies/mercedes-e63-tuning/" },
-    { label: "A35, CLA35, GLA35 AMG (2018-On)", href: "/case-studies/mercedes-a35-cla35-gla35-amg-2018/" },
-    { label: "A45, CLA45, GLA45 AMG (2018-On)", href: "/case-studies/mercedes-a45-cla45-gla45-amg-2018/" },
-    { label: "MD1 / MG1 ECU Unlock", href: "/case-studies/mercedes-md1-mg1-ecu-unlock/" },
-  ] },
-  { name: "Porsche", logo: "porsche-logo.png", href: "/tuning-part/porsche/", models: [
-    { label: "911 Turbo", href: "/case-studies/911-turbo/" },
-    { label: "GT3 991", href: "/case-studies/porsche-gt3-991-tuning-and-exhaust/" },
-  ] },
-  { name: "Tesla", logo: "tesla-logo-2.png", href: "/tuning-part/tesla/", models: [
-    { label: "Model 3 (2017-2024)", href: "/case-studies/tesla-model-3/" },
-    { label: "Model 3 (2024-On)", href: "/case-studies/tesla-model-3-highland-lowering-springs/" },
-  ] },
-  { name: "Toyota", logo: "toyota-logo-e1713257400861.png", href: "/tuning-part/toyota/", models: [
-    { label: "Supra", href: "/case-studies/a90-supra-tuning/" },
-    { label: "GR Yaris", href: "/case-studies/toyota-yaris-gr-1-6t-2020/" },
-    { label: "GR Yaris 330/370BHP", href: "/case-studies/toyota-yaris-gr-development/" },
-  ] },
-  { name: "VW", logo: "volkswagen-logo-e1713193518572.png", href: "/tuning-part/volkswagen/", models: [
-    { label: "DSG Gearbox Tune", href: "/case-studies/vag-dsg-s-tronic-tuning/" },
-    { label: "EA888.4 2.0 Engine", href: "/case-studies/vw-golf-mk8-r-ecu-remap-and-tuning/" },
-    { label: "Golf Mk7 GTI", href: "/case-studies/vw-golf-mk7-gti-ecu-remapping/" },
-    { label: "Golf Mk7 R", href: "/case-studies/vw-golf-mk7-remap/" },
-    { label: "Golf Mk8 GTI / R", href: "/case-studies/vw-golf-mk8-r-ecu-remap-and-tuning/" },
-  ] },
+/* Manufacturers we deal with (confirmed on the live site). Add more as Martin confirms them. */
+export const partners: { name: string; role: string; logo?: string; invert?: boolean }[] = [
+  { name: "Hunter Engineering", role: "Wheel alignment equipment", logo: "/img/janz/Hunter-Engineering-Logo.png" },
+  { name: "Nankang Tyres", role: "Authorised dealer", logo: "/img/janz/nankang-logo-white-v2.png", invert: true },
+  { name: "Autel", role: "Diagnostic systems" },
+];
+
+/* Services offered in the booking flow. */
+export const bookingServices = [
+  "Full service", "Interim service", "MOT", "Diagnostics", "Wheel alignment", "Tyres",
+  "Mechanical repairs", "Air conditioning", "Performance / track prep", "Fabrication / welding", "Fleet vehicle", "Other",
 ];
