@@ -56,7 +56,10 @@ const label = "mb-1.5 block text-sm font-medium";
 export default function Booking() {
   const [step, setStep] = useState(0);
   const [f, setF] = useState<Form>(empty);
-  const [sent, setSent] = useState(false);
+  // "api" = emailed straight to the workshop, "mail" = fell back to the customer's email app
+  const [sent, setSent] = useState<false | "api" | "mail">(false);
+  const [sending, setSending] = useState(false);
+  const [hp, setHp] = useState(""); // honeypot
   const set = <K extends keyof Form>(k: K, v: Form[K]) => setF((p) => ({ ...p, [k]: v }));
 
   // Days are computed after mount so server and browser HTML match
@@ -97,14 +100,31 @@ export default function Booking() {
     ["Notes", f.notes || "None"],
   ];
 
-  /* No booking backend yet: the request is sent as a pre-filled email to the
-     workshop. Swap this for an API route / booking provider when chosen. */
-  const submit = () => {
+  /* Posts to /api/book, which emails the workshop. If that isn't configured or
+     fails, fall back to a pre-filled email so the request is never lost. */
+  const mailFallback = () => {
     const body = summary.map(([k, v]) => `${k}: ${v}`).join("\n");
     window.location.href = `mailto:${contact.email}?subject=${encodeURIComponent(
       `Booking request: ${f.reg} – ${f.services.join(", ")}`,
     )}&body=${encodeURIComponent(body)}`;
-    setSent(true);
+    setSent("mail");
+  };
+  const submit = async () => {
+    if (sending) return;
+    setSending(true);
+    try {
+      const res = await fetch("/api/book", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...f, company: hp }),
+      });
+      if (res.ok) setSent("api");
+      else mailFallback();
+    } catch {
+      mailFallback();
+    } finally {
+      setSending(false);
+    }
   };
 
   if (sent)
@@ -113,11 +133,23 @@ export default function Booking() {
         <span className="mx-auto grid size-16 place-items-center rounded-full bg-red text-white">
           <svg viewBox="0 0 24 24" className="size-8" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden><path d="m5 12 5 5 9-10" /></svg>
         </span>
-        <h2 className="mt-6 text-3xl font-semibold tracking-[-0.02em]">Nearly done: send the email</h2>
-        <p className="mx-auto mt-3 max-w-md text-muted">
-          Your email app has opened with your booking request filled in. Press send and we&apos;ll confirm your slot by phone or email. Nothing opened? Call us on{" "}
-          <a href={contact.tel} className="font-medium text-red">{contact.phone}</a>.
-        </p>
+        {sent === "api" ? (
+          <>
+            <h2 className="mt-6 text-3xl font-semibold tracking-[-0.02em]">Booking request sent</h2>
+            <p className="mx-auto mt-3 max-w-md text-muted">
+              Thanks {f.name.split(" ")[0]}. We&apos;ve received your request for {nice(f.date)} at {f.time} and will confirm your slot by phone or email. Need us sooner? Call{" "}
+              <a href={contact.tel} className="font-medium text-red">{contact.phone}</a>.
+            </p>
+          </>
+        ) : (
+          <>
+            <h2 className="mt-6 text-3xl font-semibold tracking-[-0.02em]">Nearly done: send the email</h2>
+            <p className="mx-auto mt-3 max-w-md text-muted">
+              Your email app has opened with your booking request filled in. Press send and we&apos;ll confirm your slot by phone or email. Nothing opened? Call us on{" "}
+              <a href={contact.tel} className="font-medium text-red">{contact.phone}</a>.
+            </p>
+          </>
+        )}
         <button onClick={() => { setSent(false); setStep(0); setF(empty); }} className="mt-8 text-sm underline underline-offset-4">
           Make another booking
         </button>
@@ -157,6 +189,17 @@ export default function Booking() {
         }}
         className="p-6 sm:p-10"
       >
+        {/* Honeypot: hidden from people, filled in by spam bots */}
+        <input
+          type="text"
+          name="company"
+          value={hp}
+          onChange={(e) => setHp(e.target.value)}
+          tabIndex={-1}
+          autoComplete="off"
+          aria-hidden
+          className="absolute -left-[9999px] h-0 w-0 opacity-0"
+        />
         <p className="text-sm text-muted">Step {step + 1} of {steps.length}</p>
         <AnimatePresence mode="wait">
           <motion.div
@@ -334,10 +377,10 @@ export default function Booking() {
             ← Back
           </button>
           <button
-            disabled={!valid}
+            disabled={!valid || sending}
             className="group flex items-center gap-3 rounded-[4px] bg-red py-1.5 pl-5 pr-1.5 font-medium text-white transition disabled:cursor-not-allowed disabled:bg-line-2"
           >
-            {step === steps.length - 1 ? "Send booking request" : "Continue"}
+            {step === steps.length - 1 ? (sending ? "Sending…" : "Send booking request") : "Continue"}
             <span className="grid size-10 place-items-center rounded-[3px] bg-white text-red transition-transform group-hover:translate-x-0.5">
               <Arrow className="size-5" />
             </span>
