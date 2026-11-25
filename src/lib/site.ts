@@ -163,3 +163,13 @@ export const makes = [
   "BMW", "Ferrari", "Porsche", "Mercedes-Benz", "Audi", "Volkswagen", "Mazda",
   "Toyota", "Ford", "Renault", "Land Rover", "Vauxhall", "Nissan", "Honda",
 ];
+
+/* Hero banner. Set heroVideo to "/video/<file>.mp4" once Janz supplies its own workshop clip;
+   until then the hero crossfades these Janz photos. */
+export const heroVideo: string | null = null;
+export const heroSlides = [
+  "/img/janz/bmw-m2-workshop.webp",
+  "/img/janz/bmw-wheel-alignment-ramp.webp",
+  "/img/janz/supercar-lineup.webp",
+  "/img/janz/tig-welding.webp",
+];

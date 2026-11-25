@@ -1,10 +1,10 @@
 "use client";
 
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Arrow } from "./motion";
 import OpenStatus from "./OpenStatus";
-import { contact } from "@/lib/site";
+import { contact, heroSlides, heroVideo } from "@/lib/site";
 
 // Each tab pre-selects that service in the booking flow
 const tabs: [label: string, service: string][] = [
@@ -17,6 +17,32 @@ const tabs: [label: string, service: string][] = [
 ];
 const tabTarget = (tab: number, reg: string) =>
   `/book?service=${encodeURIComponent(tabs[tab][1])}&reg=${encodeURIComponent(reg)}`;
+
+/* Janz workshop photos crossfading with a slow zoom. Used until Janz supplies its own banner video. */
+function HeroSlides({ reduce }: { reduce: boolean }) {
+  const [i, setI] = useState(0);
+  useEffect(() => {
+    if (reduce) return;
+    const t = setInterval(() => setI((n) => (n + 1) % heroSlides.length), 6000);
+    return () => clearInterval(t);
+  }, [reduce]);
+  return (
+    <div className="relative h-full w-full">
+      {heroSlides.map((src, n) => (
+        <motion.img
+          key={src}
+          src={src}
+          alt=""
+          aria-hidden
+          className="absolute inset-0 h-full w-full object-cover"
+          initial={false}
+          animate={{ opacity: n === i ? 1 : 0, scale: n === i && !reduce ? 1.08 : 1 }}
+          transition={{ opacity: { duration: 1.4 }, scale: { duration: 7, ease: "linear" } }}
+        />
+      ))}
+    </div>
+  );
+}
 
 // Seconds the red intro panel takes before the hero content starts animating in.
 export const INTRO = 1.2;
@@ -41,15 +67,19 @@ export default function Hero() {
           animate={{ scale: 1 }}
           transition={{ duration: 1.8, delay: d * 0.55, ease: [0.22, 1, 0.36, 1] }}
         >
-        <video
-          className="h-full w-full object-cover"
-          src="/video/hero.mp4"
-          poster="/img/janz/bmw-m2-workshop.webp"
-          autoPlay
-          muted
-          loop
-          playsInline
-        />
+        {heroVideo ? (
+          <video
+            className="h-full w-full object-cover"
+            src={heroVideo}
+            poster={heroSlides[0]}
+            autoPlay
+            muted
+            loop
+            playsInline
+          />
+        ) : (
+          <HeroSlides reduce={!!reduce} />
+        )}
         </motion.div>
       </motion.div>
       {/* Tint layers: warm black + a red glow from the bottom, as in the reference */}
