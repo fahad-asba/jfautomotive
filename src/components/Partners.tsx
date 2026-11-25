@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { Eyebrow, Reveal } from "./motion";
-import { partners } from "@/lib/site";
+import { makes, partners } from "@/lib/site";
 
 /* Manufacturers we deal with. Logos sit on white tiles so both the dark Hunter
    artwork and the white Nankang artwork read clearly. Add more in `partners` (site.ts). */
@@ -39,6 +39,17 @@ export default function Partners() {
               <span className="text-xs uppercase tracking-[0.14em] text-muted">{p.role}</span>
             </li>
           ))}
+        </ul>
+      </div>
+      <div className="container-x mt-14">
+        <p className="text-xs uppercase tracking-[0.14em] text-muted">Makes we work on</p>
+        <ul className="mt-4 flex flex-wrap gap-x-8 gap-y-3">
+          {makes.map((m) => (
+            <li key={m} className="text-lg font-semibold uppercase tracking-[0.04em] text-ink/40 transition-colors hover:text-red">
+              {m}
+            </li>
+          ))}
+          <li className="text-lg font-semibold uppercase tracking-[0.04em] text-red">+ every other make</li>
         </ul>
       </div>
     </section>

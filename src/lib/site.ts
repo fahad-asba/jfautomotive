@@ -156,3 +156,10 @@ export const bookingServices = [
   "Full service", "Interim service", "MOT", "Diagnostics", "Wheel alignment", "Tyres",
   "Mechanical repairs", "Air conditioning", "Performance / track prep", "Fabrication / welding", "Fleet vehicle", "Other",
 ];
+
+/* Makes we work on, shown as plain wordmarks under the partners strip (no third-party logo files).
+   BMW, Ferrari, Mazda, Renault, Toyota and VW appear in the Janz gallery; the rest are common makes to confirm with Martin. */
+export const makes = [
+  "BMW", "Ferrari", "Porsche", "Mercedes-Benz", "Audi", "Volkswagen", "Mazda",
+  "Toyota", "Ford", "Renault", "Land Rover", "Vauxhall", "Nissan", "Honda",
+];
