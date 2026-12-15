@@ -3,33 +3,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { useState } from "react";
 import { ArrowButton, Eyebrow, WordReveal } from "./motion";
-
-const faqs = [
-  {
-    q: "Where are you, and which areas do you cover?",
-    a: "We're at Unit 3, Burstow Lodge Business Centre, Rookery Lane, Smallfield RH6 9BD, a short drive from Horley, Gatwick and Crawley. We look after customers across Surrey and West Sussex, and we offer vehicle recovery and delivery if you can't bring the car to us.",
-  },
-  {
-    q: "Will I know the price before you start?",
-    a: "Yes. Once we've checked the car over we explain what we found and give you a price before we begin. If anything changes while the car is with us, we call you before carrying out any extra work.",
-  },
-  {
-    q: "Will servicing with you affect my manufacturer warranty?",
-    a: "No. We service to manufacturer specification with suitable parts and fluids, and you can use an independent garage without affecting your warranty as long as the schedule is followed.",
-  },
-  {
-    q: "Do you look after business fleets?",
-    a: "Yes. We support company cars and light commercial vehicles for local businesses, whether you run a handful of vehicles or need a dependable local garage for regular fleet work. See our fleet maintenance page for details.",
-  },
-  {
-    q: "Can you set up my car for track days?",
-    a: "Yes. Performance and track preparation is something we're passionate about: Hunter alignment and custom geometry, tyres, brakes, suspension and setup, all done by people who drive on track themselves.",
-  },
-  {
-    q: "How do I book my car in?",
-    a: "Use our online booking to choose a service, drop-off day and time, or call 01342 821026 or WhatsApp 07985 237398. We're open Monday to Friday, 9am to 5pm.",
-  },
-];
+import { faqs } from "@/lib/faqs";
 
 export default function Faq({
   items = faqs,

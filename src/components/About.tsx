@@ -6,9 +6,9 @@ import { useState } from "react";
 import { Eyebrow, ScrollFill } from "./motion";
 
 const stats = [
-  { img: "/img/janz/bmw-wheel-alignment-ramp.webp", big: "Hunter", label: "Wheel alignment", text: "Hunter alignment equipment for accurate road setups and custom track geometry." },
-  { img: "/img/janz/ferrari-service-car-lift.webp", big: "Autel", label: "Diagnostics", text: "Dealer-level Autel diagnostic scans and electrical fault finding on every make." },
-  { img: "/img/janz/underside-exhaust.webp", big: "Weekly", label: "Fabrication capacity", text: "Dedicated time every week for custom exhausts, specialist welding and one-off parts." },
+  { img: "/img/janz/bmw-wheel-alignment-ramp.webp", big: "Hunter", label: "Alignment & balancing", text: "Hunter Hawkeye alignment and Road Force balancing for road setups and motorsport geometry." },
+  { img: "/img/janz/ferrari-service-car-lift.webp", big: "All makes", label: "Cars, vans & commercial", text: "Every make and model, including Class 7 commercial vehicles, electric and hybrid." },
+  { img: "/img/janz/underside-exhaust.webp", big: "TIG", label: "Fabrication & welding", text: "Aluminium, stainless and titanium welding, custom exhausts and one-off parts." },
   { img: "/img/janz/bmw-nurburgring.webp", big: "Track", label: "Tested on track", text: "Real-world setup experience, from RX-7s to BMWs at the Nürburgring." },
 ];
 type Stat = (typeof stats)[number];
@@ -64,7 +64,7 @@ export default function About() {
         <Eyebrow n="01">About us</Eyebrow>
         <ScrollFill
           className="mt-8 max-w-5xl text-[clamp(26px,3.4vw,44px)] font-semibold leading-[1.18] tracking-[-0.01em] text-ink"
-          text="An independent workshop in Smallfield, near Horley and Gatwick. Everyday cars, local business fleets, modified cars and track builds, all looked after by people who genuinely love cars."
+          text="An independent workshop in Smallfield, near Horley and Gatwick. Everyday cars and vans, business fleets, electric and hybrid vehicles, and track builds, all looked after by people who genuinely love cars."
         />
 
         <div className="mt-20 grid grid-cols-1 gap-6 pt-6 sm:grid-cols-2 lg:grid-cols-4">

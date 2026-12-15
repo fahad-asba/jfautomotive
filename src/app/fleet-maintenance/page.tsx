@@ -11,18 +11,20 @@ import Faq from "@/components/Faq";
 import { ArrowButton, Eyebrow, Reveal, WordReveal } from "@/components/motion";
 import { Icon, type IconName } from "@/components/icons";
 import { contact } from "@/lib/site";
+import JsonLd, { faqSchema } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/fleet-maintenance" },
   title: "Fleet Maintenance in Smallfield, Horley, Gatwick & Crawley",
   description:
-    "Fleet servicing and repairs for company cars and light commercial vehicles. Planned maintenance, MOTs, diagnostics, tyres and alignment from one independent Smallfield workshop.",
+    "Fleet servicing and repairs for company cars, vans and Class 7 commercial vehicles, including electric and hybrid. Planned maintenance, MOTs, diagnostics, tyres and alignment from one independent Smallfield workshop.",
 };
 
 const fleetServices: { title: string; text: string; icon: IconName }[] = [
   { title: "Fleet servicing", text: "Interim, full and manufacturer-schedule servicing.", icon: "wrench" },
   { title: "MOTs", text: "MOT preparation, repairs and test arrangements.", icon: "mot" },
-  { title: "Van & LCV repairs", text: "Brakes, suspension, clutches and mechanical repairs.", icon: "van" },
-  { title: "Diagnostics", text: "Autel diagnostic scans and electrical fault finding.", icon: "diag" },
+  { title: "Van & commercial repairs", text: "Class 7 commercial vehicles, brakes, suspension, clutches and engines.", icon: "van" },
+  { title: "Diagnostics", text: "Advanced diagnostics, electrical, DPF and AdBlue fault finding.", icon: "diag" },
   { title: "Tyres", text: "Road tyres, puncture repair and TPMS.", icon: "tyre" },
   { title: "Wheel alignment", text: "Hunter alignment to cut tyre wear and keep vans tracking straight.", icon: "align" },
   { title: "Air conditioning", text: "Air conditioning service and repair.", icon: "snow" },
@@ -50,20 +52,21 @@ const fleetFaqs = [
   { q: "Which areas do you cover?", a: "We work with businesses around Smallfield, Horley, Gatwick and Crawley. Vehicles that can't be driven in can be collected with our recovery and delivery service." },
   { q: "Will servicing with you affect my manufacturer warranty?", a: "No. You can service with an independent garage without affecting your warranty, as long as the work follows the manufacturer's schedule with suitable parts and fluids, which is how we service every vehicle." },
   { q: "Do you need approval before carrying out extra work?", a: "Always. You approve any additional work before it starts, helping you control maintenance spend and plan vehicle availability." },
-  { q: "What kinds of vehicles do you look after?", a: "Mixed fleets of company cars and light commercial vehicles. Each vehicle gets the same careful inspection and straightforward advice as an individually owned car." },
+  { q: "What kinds of vehicles do you look after?", a: "All makes and models: company cars, vans, Class 7 commercial vehicles (goods vehicles from 3,000 to 3,500kg), and electric and hybrid vehicles. Each vehicle gets the same careful inspection and straightforward advice as an individually owned car." },
   { q: "How do we get started?", a: "Call 01342 821026 or WhatsApp 07985 237398 and tell us how many vehicles you operate, what they are and how they're used. You can also book a single vehicle in online." },
 ];
 
 const vehicles: { title: string; icon: IconName; text: string }[] = [
   { title: "Company cars", icon: "car", text: "Pool cars to executive cars" },
   { title: "Vans & LCVs", icon: "van", text: "Light commercial vehicles" },
-  { title: "Mixed fleets", icon: "chart", text: "A handful of vehicles or more" },
-  { title: "Off-road", icon: "tow", text: "Recovery & delivery available" },
+  { title: "Class 7 commercial", icon: "van", text: "Goods vehicles 3,000–3,500kg" },
+  { title: "Electric & hybrid", icon: "plug", text: "EV and hybrid fleet vehicles" },
 ];
 
 export default function FleetPage() {
   return (
     <>
+      <JsonLd data={faqSchema(fleetFaqs)} />
       <Navbar />
       <main>
         {/* Hero */}
@@ -79,7 +82,7 @@ export default function FleetPage() {
               Fleet maintenance that keeps your business <span className="text-red">moving</span>
             </h1>
             <p className="mt-6 max-w-xl text-[18px] leading-relaxed text-white/80">
-              We help local businesses keep company cars and light commercial vehicles safe, reliable and earning, with clear communication on cost and downtime.
+              We help local businesses keep company cars, vans and Class 7 commercial vehicles (including electric and hybrid) safe, reliable and earning, with clear communication on cost and downtime.
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
               <ArrowButton href="/book?service=Fleet%20vehicle">Book a fleet vehicle</ArrowButton>
@@ -89,8 +92,8 @@ export default function FleetPage() {
             </div>
             <dl className="mt-14 grid max-w-3xl grid-cols-2 gap-6 border-t border-white/15 pt-8 sm:grid-cols-4">
               {[
-                ["Cars & LCVs", "Mixed fleets"],
-                ["Autel", "Diagnostics"],
+                ["All makes", "Incl. electric & hybrid"],
+                ["Class 7", "Commercial vehicles"],
                 ["Hunter", "Wheel alignment"],
                 ["You approve", "All extra work"],
               ].map(([v, l]) => (

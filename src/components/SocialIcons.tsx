@@ -20,14 +20,15 @@ const paths = {
       d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3ZM12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1a6 6 0 0 1-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22ZM6.4 14a6 6 0 0 1 0-3.9V7.5H3.1a10 10 0 0 0 0 9.1L6.4 14ZM12 6c1.5 0 2.8.5 3.9 1.5l2.8-2.8A10 10 0 0 0 3.1 7.5L6.4 10A6 6 0 0 1 12 6Z"
     />
   ),
-  ebay: (
-    <text x="12" y="16" textAnchor="middle" fontSize="10" fontWeight="700" fill="currentColor" fontFamily="system-ui, sans-serif">
-      eBay
-    </text>
+  facebook: (
+    <path
+      fill="currentColor"
+      d="M13.5 21v-7.5H16l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H8v3h2.5V21h3Z"
+    />
   ),
 };
 
-/* Round social media logo buttons (Instagram, WhatsApp, eBay store, Google reviews). */
+/* Round social media logo buttons (Instagram, Facebook, WhatsApp, Google reviews). */
 export default function SocialIcons({ className = "", tone = "dark" }: { className?: string; tone?: "dark" | "light" }) {
   return (
     <ul className={`flex flex-wrap gap-2 ${className}`}>

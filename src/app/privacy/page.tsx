@@ -6,6 +6,7 @@ import ContentBlocks from "@/components/ContentBlocks";
 import { privacyPage } from "@/lib/pages";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/privacy" },
   title: "Privacy Notice",
   description: "How Janz Performance collects and uses personal information.",
 };

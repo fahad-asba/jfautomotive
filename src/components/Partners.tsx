@@ -2,36 +2,30 @@ import Image from "next/image";
 import { Eyebrow, Reveal } from "./motion";
 import { makes, partners } from "@/lib/site";
 
-/* Manufacturers we deal with. Logos sit on white tiles so both the dark Hunter
-   artwork and the white Nankang artwork read clearly. Add more in `partners` (site.ts). */
+/* Partners (Hunter Engineering and Nankang only, as Janz asked) and the makes we work on.
+   Logos sit on tiles so both the dark Hunter artwork and the white Nankang artwork read clearly. */
 export default function Partners() {
-  const row = Array.from({ length: Math.max(2, Math.ceil(8 / partners.length)) }, () => partners).flat();
   return (
     <section id="partners" className="border-y border-line bg-white py-16 sm:py-20">
-      <div className="container-x flex flex-wrap items-end justify-between gap-4">
+      <div className="container-x grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:items-center">
         <div>
           <Eyebrow>Our partners</Eyebrow>
-          <p className="mt-3 max-w-md text-2xl font-semibold tracking-[-0.01em]">
-            Equipment and parts from manufacturers we trust
-          </p>
+          <p className="mt-3 max-w-md text-2xl font-semibold tracking-[-0.01em]">Equipment and tyres from names we trust</p>
+          <Reveal>
+            <p className="mt-3 max-w-md text-[15px] text-muted">
+              Hunter Engineering alignment and Road Force wheel balancing, and an authorised Nankang tyre dealer.
+            </p>
+          </Reveal>
         </div>
-        <Reveal>
-          <p className="max-w-xs text-sm text-muted">Hunter wheel alignment, Autel diagnostics and authorised Nankang tyre dealer.</p>
-        </Reveal>
-      </div>
-      <div className="group relative mt-10 overflow-hidden">
-        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-20 bg-gradient-to-r from-white to-transparent sm:w-40" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-20 bg-gradient-to-l from-white to-transparent sm:w-40" />
-        <ul className="flex w-max animate-marquee gap-4 pr-4 group-hover:[animation-play-state:paused]">
-          {[...row, ...row].map((p, i) => (
+        <ul className="grid gap-4 sm:grid-cols-2">
+          {partners.map((p) => (
             <li
-              key={i}
-              aria-hidden={i >= partners.length}
-              className="flex h-28 w-64 shrink-0 flex-col items-center justify-center gap-2 rounded-[6px] border border-line px-6 transition-colors hover:border-red"
+              key={p.name}
+              className="flex h-32 flex-col items-center justify-center gap-3 rounded-[6px] border border-line px-6 transition-colors hover:border-red"
             >
               {p.logo ? (
-                <span className={`relative h-10 w-44 ${p.invert ? "rounded-[3px] bg-ink px-3" : ""}`}>
-                  <Image src={p.logo} alt={p.name} fill sizes="176px" className="object-contain p-1" />
+                <span className={`relative h-12 w-52 ${p.invert ? "rounded-[3px] bg-ink px-3" : ""}`}>
+                  <Image src={p.logo} alt={p.name} fill sizes="208px" className="object-contain p-1" />
                 </span>
               ) : (
                 <span className="text-[26px] font-bold uppercase tracking-[0.06em] text-ink">{p.name}</span>
@@ -42,7 +36,9 @@ export default function Partners() {
         </ul>
       </div>
       <div className="container-x mt-14">
-        <p className="text-xs uppercase tracking-[0.14em] text-muted">Makes we work on</p>
+        <p className="text-xs uppercase tracking-[0.14em] text-muted">
+          All makes and models, including Class 7 commercial vehicles, electric and hybrid
+        </p>
         <ul className="mt-4 flex flex-wrap gap-x-8 gap-y-3">
           {makes.map((m) => (
             <li key={m} className="text-lg font-semibold uppercase tracking-[0.04em] text-ink/40 transition-colors hover:text-red">

@@ -12,7 +12,8 @@ import ServiceSquares from "@/components/ServiceSquares";
 import { ArrowButton } from "@/components/motion";
 import { Icon } from "@/components/icons";
 import { servicePages } from "@/lib/pages";
-import { contact, hoursText, services } from "@/lib/site";
+import { SITE_URL, contact, hoursText, serviceCategories, services } from "@/lib/site";
+import JsonLd, { breadcrumbSchema } from "@/components/JsonLd";
 
 /* Which option each service pre-selects in the booking flow. */
 const bookAs: Record<string, string> = {
@@ -25,7 +26,7 @@ const bookAs: Record<string, string> = {
   "air-conditioning": "Air conditioning",
   "performance-track-preparation": "Performance / track prep",
   "fabrication-welding": "Fabrication / welding",
-  restoration: "Other",
+  restoration: "Restoration",
   "vehicle-recovery": "Other",
 };
 
@@ -37,7 +38,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const p = servicePages.find((s) => s.slug === slug);
   if (!p) return {};
-  return { title: `${p.title} in Smallfield, near Horley & Gatwick`, description: p.summary };
+  return {
+    title: `${p.title} in Smallfield, near Horley & Gatwick`,
+    description: p.summary,
+    alternates: { canonical: `/services/${p.slug}` },
+    openGraph: p.img ? { images: [p.img] } : undefined,
+  };
 }
 
 export default async function ServicePage({ params }: { params: Promise<{ slug: string }> }) {
@@ -46,9 +52,23 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   if (!p) notFound();
   const href = `/book?service=${encodeURIComponent(bookAs[p.slug] ?? "Other")}`;
   const others = services.filter((s) => s.href !== `/services/${p.slug}`);
+  const category = Object.values(serviceCategories).find((c) => c.pages.includes(p.slug));
+  const path = `/services/${p.slug}`;
+  const serviceSchema = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: p.title,
+    description: p.summary,
+    url: `${SITE_URL}${path}`,
+    provider: { "@id": `${SITE_URL}/#business` },
+    areaServed: ["Smallfield", "Horley", "Gatwick", "Crawley", "Surrey"],
+    ...(category && { hasOfferCatalog: { "@type": "OfferCatalog", name: category.title, itemListElement: category.items.map((name) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name } })) } }),
+  };
 
   return (
     <>
+      <JsonLd data={serviceSchema} />
+      <JsonLd data={breadcrumbSchema(SITE_URL, [{ name: "Services", path: "/services" }, { name: p.title, path }])} />
       <Navbar />
       <main>
         <PageHero
@@ -69,6 +89,25 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
                     <Image src="/img/janz/Hunter-Engineering-Logo.png" alt="Hunter Engineering Company" fill sizes="144px" className="object-contain" />
                   </span>
                   <p className="font-medium">Official Hunter alignment equipment</p>
+                </div>
+              )}
+              {category && (
+                <div className="mb-10 rounded-[6px] border border-line bg-white p-6 sm:p-8">
+                  <h2 className="flex items-center gap-3 text-[22px] font-semibold">
+                    <span className="text-red"><Icon name={category.icon} className="size-7" /></span>
+                    {category.title}: what we cover
+                  </h2>
+                  <ul className="mt-5 grid gap-x-8 gap-y-2.5 text-[16px] sm:grid-cols-2">
+                    {category.items.map((it) => (
+                      <li key={it} className="flex gap-2.5">
+                        <span className="mt-[10px] size-1.5 shrink-0 rounded-full bg-red" />
+                        {it}
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="mt-5 border-t border-line pt-4 text-sm text-muted">
+                    All makes and models, including Class 7 commercial vehicles, electric and hybrid.
+                  </p>
                 </div>
               )}
               <ContentBlocks blocks={p.blocks} />

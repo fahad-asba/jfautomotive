@@ -24,7 +24,8 @@ export default function SeoText() {
           <Reveal className="space-y-5">
             <p className="text-[21px] leading-relaxed text-ink">
               Janz Performance is an independent workshop at Burstow Lodge Business Centre in Smallfield, a short drive from Horley,
-              Gatwick and Crawley. We service, repair and diagnose everyday cars, local business fleets, modified cars and track builds.
+              Gatwick and Crawley. We service, repair and diagnose all makes and models: everyday cars and vans, Class 7 commercial
+              vehicles, electric and hybrid vehicles, business fleets, modified cars and track builds.
             </p>
             <p>
               Bring us a daily driver for its <A href="/services/car-servicing">annual service</A> or{" "}
@@ -33,6 +34,16 @@ export default function SeoText() {
               <A href="/services/tyres">tyres</A>, <A href="/services/wheel-alignment">wheel alignment</A>,{" "}
               <A href="/services/fabrication-welding">fabrication</A> or{" "}
               <A href="/services/performance-track-preparation">performance work</A>.
+            </p>
+          </Reveal>
+
+          <Reveal className="border-t border-line pt-8">
+            <h3 className="mb-3 text-[22px] font-semibold text-ink">All makes, including electric, hybrid and commercial</h3>
+            <p>
+              From a city car to a Class 7 commercial van, a hybrid or a fully electric vehicle, we have the diagnostic equipment
+              and experience to look after it. That includes <A href="/services/car-servicing">car and van servicing</A>,{" "}
+              <A href="/services/mechanical-repairs">timing belts, wet belts and chains, clutches and engine work</A>,{" "}
+              <A href="/services/vehicle-diagnostics">DPF, AdBlue and emissions repairs</A>, and battery and charging system faults.
             </p>
           </Reveal>
 

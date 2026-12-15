@@ -10,7 +10,8 @@ import BookingCta from "@/components/BookingCta";
 import { aboutPage } from "@/lib/pages";
 
 export const metadata: Metadata = {
-  title: "About Us",
+  alternates: { canonical: "/about-us" },
+  title: "About Us: Independent Garage in Smallfield",
   description: aboutPage.intro[0],
 };
 

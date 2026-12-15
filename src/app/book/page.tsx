@@ -6,6 +6,7 @@ import OpenStatus from "@/components/OpenStatus";
 import { contact } from "@/lib/site";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/book" },
   title: "Book a Service, MOT or Repair Online",
   description: "Book your car or van in online: choose a service, a drop-off day and a time in under two minutes.",
 };

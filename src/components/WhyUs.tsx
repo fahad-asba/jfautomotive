@@ -5,18 +5,18 @@ import { motion } from "framer-motion";
 import { Eyebrow, Reveal, WordReveal } from "./motion";
 
 const roof = [
-  "Car servicing",
+  "Car & van servicing",
   "MOTs",
+  "Mechanical repairs",
+  "Diagnostics & electrical",
   "Hunter wheel alignment",
   "Tyres",
-  "Diagnostics",
-  "Mechanical repairs",
-  "Air conditioning",
-  "Fleet servicing",
+  "Fleet maintenance",
+  "Electric & hybrid",
   "Track preparation",
+  "Corner weighting",
   "Fabrication & welding",
   "Restoration",
-  "Recovery & delivery",
 ];
 
 const thumbs = [
@@ -41,13 +41,13 @@ export default function WhyUs() {
   return (
     <section id="why" className="overflow-hidden bg-ink py-24 text-white sm:py-32">
       <div className="container-x">
-        <Eyebrow n="05" tone="light">Why choose us</Eyebrow>
+        <Eyebrow tone="light">Why choose us</Eyebrow>
         <WordReveal
           text="Everything under one roof"
           className="mt-6 max-w-3xl text-[clamp(36px,5vw,64px)] font-semibold leading-[1.08] tracking-[-0.02em]"
         />
         <Reveal className="mt-4 max-w-xl text-white/60">
-          <p>Servicing, tyres, alignment, repairs, fabrication and track work, all from one independent workshop in Smallfield.</p>
+          <p>Servicing, repairs, fleet maintenance, tyres, alignment, fabrication and track work, all from one independent workshop in Smallfield.</p>
         </Reveal>
 
         <div className="mt-16 grid gap-5 lg:grid-cols-[1.6fr_0.6fr_1fr]">
@@ -86,16 +86,16 @@ export default function WhyUs() {
                 <p className="text-[34px] font-semibold leading-none">
                   Hunter
                 </p>
-                <p className="mt-2 text-white/60">Wheel alignment equipment</p>
+                <p className="mt-2 text-white/60">Alignment &amp; Road Force balancing</p>
               </div>
             </Reveal>
             <Reveal delay={0.2} className="flex flex-col justify-between rounded-[6px] bg-ink-2 p-6">
               <span className="h-px w-10 bg-red" />
               <div className="mt-8">
                 <p className="text-[34px] font-semibold leading-none">
-                  Autel
+                  All makes
                 </p>
-                <p className="mt-2 text-white/60">Dealer-level diagnostics</p>
+                <p className="mt-2 text-white/60">Including Class 7, EV &amp; hybrid</p>
               </div>
             </Reveal>
           </div>

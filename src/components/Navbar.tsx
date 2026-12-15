@@ -100,7 +100,7 @@ export default function Navbar() {
               <div className="flex items-center justify-between gap-3">
                 <Logo className="h-8 w-auto text-white" />
                 <div className="flex items-center gap-2">
-                  <a href={contact.ebay} className="hidden px-3 py-2 text-sm text-white/70 hover:text-white sm:block">Shop on eBay</a>
+                  <a href={contact.whatsapp} className="hidden px-3 py-2 text-sm text-white/70 hover:text-white sm:block">WhatsApp</a>
                   <a href={contact.instagram} className="hidden px-3 py-2 text-sm text-white/70 hover:text-white sm:block">Instagram</a>
                   <button
                     onClick={() => setOpen(false)}

@@ -4,7 +4,8 @@ import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion
 import { useEffect, useRef, useState } from "react";
 import { Arrow } from "./motion";
 import OpenStatus from "./OpenStatus";
-import { contact, heroSlides, heroVideo } from "@/lib/site";
+import { contact, heroSlides } from "@/lib/site";
+import { PhoneIcon, WhatsAppIcon } from "./ContactIcons";
 
 // Each tab pre-selects that service in the booking flow
 const tabs: [label: string, service: string][] = [
@@ -18,7 +19,7 @@ const tabs: [label: string, service: string][] = [
 const tabTarget = (tab: number, reg: string) =>
   `/book?service=${encodeURIComponent(tabs[tab][1])}&reg=${encodeURIComponent(reg)}`;
 
-/* Janz workshop photos crossfading with a slow zoom. Used until Janz supplies its own banner video. */
+/* Janz workshop photos crossfading with a slow zoom. */
 function HeroSlides({ reduce }: { reduce: boolean }) {
   const [i, setI] = useState(0);
   useEffect(() => {
@@ -67,19 +68,7 @@ export default function Hero() {
           animate={{ scale: 1 }}
           transition={{ duration: 1.8, delay: d * 0.55, ease: [0.22, 1, 0.36, 1] }}
         >
-        {heroVideo ? (
-          <video
-            className="h-full w-full object-cover"
-            src={heroVideo}
-            poster={heroSlides[0]}
-            autoPlay
-            muted
-            loop
-            playsInline
-          />
-        ) : (
           <HeroSlides reduce={!!reduce} />
-        )}
         </motion.div>
       </motion.div>
       {/* Tint layers: warm black + a red glow from the bottom, as in the reference */}
@@ -146,7 +135,7 @@ export default function Hero() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: d + 0.35, ease: [0.22, 1, 0.36, 1] }}
             >
-              Servicing, MOTs, Hunter wheel alignment, tyres, fleet work and track preparation in Smallfield, Surrey
+              Servicing, repairs, fleet maintenance and track preparation in Smallfield, Surrey. All makes, including Class 7 commercial, electric and hybrid.
             </motion.span>
           </h1>
 
@@ -204,17 +193,30 @@ export default function Hero() {
                 </span>
               </button>
             </form>
-            <p className="mt-3 text-sm text-white/60">
-              Rather talk?{" "}
-              <a href={contact.tel} className="underline underline-offset-4 hover:text-white">Call {contact.phone}</a> or{" "}
-              <a href={contact.whatsapp} className="underline underline-offset-4 hover:text-white">WhatsApp us</a>
-            </p>
+            <div className="mt-3 grid grid-cols-2 gap-1.5">
+              <a
+                href={contact.tel}
+                className="flex items-center justify-center gap-2 rounded-[5px] border border-white/25 bg-white/10 px-3 py-3 text-sm font-medium backdrop-blur transition-colors hover:bg-white hover:text-ink"
+              >
+                <PhoneIcon className="size-5" />
+                <span>Call {contact.phone}</span>
+              </a>
+              <a
+                href={contact.whatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center gap-2 rounded-[5px] bg-[#25D366] px-3 py-3 text-sm font-medium text-ink transition-colors hover:bg-[#1ebe5b]"
+              >
+                <WhatsAppIcon className="size-5" />
+                <span>WhatsApp us</span>
+              </a>
+            </div>
           </motion.div>
         </div>
 
         <div className="mt-10 flex flex-wrap items-center justify-between gap-3 border-t border-white/15 pt-5 text-sm text-white/60">
-          <span>Hunter wheel alignment · Autel diagnostics · Nankang authorised dealer</span>
-          <a href={contact.ebay} className="hover:text-white">Shop parts on our eBay store →</a>
+          <span>Hunter Engineering alignment &amp; balancing · Nankang authorised dealer</span>
+          <a href="/fleet-maintenance" className="hover:text-white">Fleet maintenance for business →</a>
         </div>
       </motion.div>
     </section>

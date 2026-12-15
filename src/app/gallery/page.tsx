@@ -10,6 +10,7 @@ import { gallery } from "@/lib/pages";
 import { contact } from "@/lib/site";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/gallery" },
   title: "Gallery",
   description: gallery.intro,
 };

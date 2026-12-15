@@ -4,91 +4,8 @@ import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { useState } from "react";
 import { ArrowButton, Eyebrow, Reveal, WordReveal } from "./motion";
-import { jf } from "@/lib/site";
-import { Icon, type IconName } from "./icons";
-
-type Service = {
-  title: string;
-  tag: string;
-  text: string;
-  img: string;
-  cta: string;
-  href: string;
-  items: { label: string; icon: IconName }[];
-};
-
-const services: Service[] = [
-  {
-    title: "Servicing & MOTs",
-    tag: "01 — Everyday",
-    text: "Interim, full and major servicing to manufacturer specification, MOT preparation and air-con, with a price before we start.",
-    img: "/img/janz/ferrari-service-car-lift.webp",
-    cta: "Book a service",
-    href: "/book?service=Full%20service",
-    items: [
-      { label: "Car servicing", icon: "wrench" },
-      { label: "MOTs", icon: "mot" },
-      { label: "Air conditioning", icon: "snow" },
-      { label: "Diagnostics", icon: "diag" },
-    ],
-  },
-  {
-    title: "Wheels, tyres & alignment",
-    tag: "02 — Setup",
-    text: "Hunter wheel alignment, custom geometry and road, performance and track tyres. We're an authorised Nankang dealer.",
-    img: "/img/janz/bmw-wheel-alignment-ramp.webp",
-    cta: "Book alignment",
-    href: "/book?service=Wheel%20alignment",
-    items: [
-      { label: "Hunter alignment", icon: "align" },
-      { label: "Custom geometry", icon: "suspension" },
-      { label: "Road & track tyres", icon: "tyre" },
-      { label: "TPMS & punctures", icon: "gauge" },
-    ],
-  },
-  {
-    title: "Repairs & fabrication",
-    tag: "03 — Workshop",
-    text: "Mechanical repairs, specialist welding, custom exhausts and restoration, with dedicated fabrication time every week.",
-    img: "/img/janz/underside-exhaust.webp",
-    cta: "Get a price",
-    href: "/book?service=Mechanical%20repairs",
-    items: [
-      { label: "Mechanical repairs", icon: "clutch" },
-      { label: "Fabrication & welding", icon: "weld" },
-      { label: "Restoration", icon: "restore" },
-      { label: "Recovery & delivery", icon: "tow" },
-    ],
-  },
-  {
-    title: "Performance & track",
-    tag: "04 — Performance",
-    text: "Upgrades that stay reliable: suspension, brakes, tyres and setup, prepared for road or track by people who drive on track.",
-    img: "/img/janz/bmw-nurburgring.webp",
-    cta: "Talk track prep",
-    href: "/book?service=Performance%20%2F%20track%20prep",
-    items: [
-      { label: "Performance upgrades", icon: "gauge" },
-      { label: "Track preparation", icon: "bolt" },
-      { label: "Suspension setup", icon: "suspension" },
-      { label: "Brakes", icon: "brake" },
-    ],
-  },
-  {
-    title: "Fleet maintenance",
-    tag: "05 — Business",
-    text: "Company cars and light commercial vehicles kept safe, reliable and earning, with clear decisions on cost and downtime.",
-    img: "/img/janz/bmw-m2-workshop.webp",
-    cta: "Fleet maintenance",
-    href: "/fleet-maintenance",
-    items: [
-      { label: "Fleet servicing", icon: "van" },
-      { label: "MOT management", icon: "mot" },
-      { label: "Fleet repairs", icon: "wrench" },
-      { label: "Tyres & alignment", icon: "tyre" },
-    ],
-  },
-];
+import { jf, serviceGroups as services } from "@/lib/site";
+import { Icon } from "./icons";
 
 export default function Services() {
   const [open, setOpen] = useState(0);
@@ -99,13 +16,13 @@ export default function Services() {
           <div>
             <Eyebrow n="02">Services</Eyebrow>
             <WordReveal
-              text="One workshop, every job"
+              text="One workshop, three specialisms"
               className="mt-4 max-w-md text-[clamp(36px,4.6vw,56px)] font-semibold leading-[1.08] tracking-[-0.02em]"
             />
           </div>
           <Reveal className="md:max-w-sm md:justify-self-end">
             <p className="text-[17px] leading-relaxed text-muted">
-              Same workshop, same people, whether it&apos;s an annual service, a fleet van or a track build.
+              Everyday servicing and repairs, fleet maintenance, and performance, track and fabrication work. All makes and models, including Class 7 commercial vehicles, electric and hybrid.
             </p>
           </Reveal>
         </div>
@@ -150,19 +67,27 @@ export default function Services() {
                       className="overflow-hidden"
                     >
                       <div className="grid gap-8 pb-10 lg:grid-cols-[1.6fr_1fr]">
-                        <div className="grid grid-cols-2">
-                          {s.items.map((it, j) => (
+                        <div className={`grid gap-x-8 gap-y-8 pt-2 ${s.categories.length > 1 ? "sm:grid-cols-2" : ""}`}>
+                          {(s.categories.length ? s.categories : [{ title: "What we look after", icon: "van" as const, href: s.href, items: s.items ?? [] }]).map((c, j) => (
                             <motion.div
-                              key={it.label}
+                              key={c.title}
                               initial={{ opacity: 0, y: 20 }}
                               animate={{ opacity: 1, y: 0 }}
                               transition={{ delay: 0.15 + j * 0.08, duration: 0.5 }}
-                              className={`flex flex-col gap-5 py-8 ${j % 2 === 0 ? "border-r border-blush pr-6" : "pl-6 sm:pl-10"} ${
-                                j < 2 ? "border-b border-blush" : ""
-                              }`}
+                              className="border-t border-blush pt-5"
                             >
-                              <Icon name={it.icon} className="size-10 text-ink" />
-                              <span className="text-lg">{it.label}</span>
+                              <a href={jf(c.href)} className="group/cat flex items-center gap-3">
+                                <Icon name={c.icon} className="size-8 text-red" />
+                                <h3 className="text-lg font-semibold group-hover/cat:text-red">{c.title}</h3>
+                              </a>
+                              <ul className={`mt-4 grid gap-x-6 gap-y-2 text-[15px] text-ink-3 ${s.categories.length > 1 ? "" : "sm:grid-cols-2"}`}>
+                                {c.items.map((it) => (
+                                  <li key={it} className="flex gap-2.5">
+                                    <span className="mt-[9px] size-1.5 shrink-0 rounded-full bg-red" />
+                                    {it}
+                                  </li>
+                                ))}
+                              </ul>
                             </motion.div>
                           ))}
                         </div>

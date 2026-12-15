@@ -13,21 +13,13 @@ const cols: { h: string; l: L[] }[] = [
     h: "Servicing & repairs",
     l: [
       ["Book online", "/book"],
-      ["Car servicing", "/services/car-servicing"],
+      ["Car & van servicing", "/services/car-servicing"],
       ["MOTs", "/services/mot"],
       ["Mechanical repairs", "/services/mechanical-repairs"],
-      ["Diagnostics", "/services/vehicle-diagnostics"],
+      ["Diagnostics & electrical", "/services/vehicle-diagnostics"],
       ["Air conditioning", "/services/air-conditioning"],
-    ],
-  },
-  {
-    h: "Wheels & performance",
-    l: [
       ["Wheel alignment", "/services/wheel-alignment"],
       ["Tyres", "/services/tyres"],
-      ["Performance & track", "/services/performance-track-preparation"],
-      ["Fabrication & welding", "/services/fabrication-welding"],
-      ["Restoration", "/services/restoration"],
     ],
   },
   {
@@ -39,11 +31,18 @@ const cols: { h: string; l: L[] }[] = [
     ],
   },
   {
+    h: "Performance & fabrication",
+    l: [
+      ["Performance & motorsport", "/services/performance-track-preparation"],
+      ["Fabrication & welding", "/services/fabrication-welding"],
+      ["Restoration", "/services/restoration"],
+    ],
+  },
+  {
     h: "Janz Performance",
     l: [
       ["About us", "/about-us"],
       ["Gallery", "/gallery"],
-      ["Shop on eBay", "https://www.ebay.co.uk/str/martsparts17"],
       ["Contact us", "/contact-us"],
       ["Privacy notice", "/privacy"],
     ],
@@ -77,7 +76,7 @@ export default function Footer() {
           <div>
             <Logo className="h-12 w-auto text-white" />
             <p className="mt-6 max-w-sm text-white/60">
-              Independent servicing, repairs, tyres, alignment, fleet and performance work in Smallfield, near Horley, Gatwick and Crawley.
+              Independent servicing, repairs, fleet maintenance and performance work in Smallfield, near Horley, Gatwick and Crawley. All makes, including Class 7 commercial, electric and hybrid.
             </p>
             <div className="mt-6 space-y-1">
               <a href={contact.tel} className="block text-xl font-medium hover:text-red">{contact.phone}</a>
@@ -116,7 +115,7 @@ export default function Footer() {
           <span className="relative h-10 w-36">
             <Image src="/img/janz/nankang-logo-white-v2.png" alt="Nankang Tyres authorised dealer" fill sizes="144px" className="object-contain" />
           </span>
-          <p className="text-sm text-white/50">Hunter wheel alignment · Autel diagnostics · Nankang authorised dealer</p>
+          <p className="text-sm text-white/50">Hunter Engineering alignment &amp; balancing · Nankang authorised dealer</p>
         </div>
 
         <div className="overflow-hidden">
@@ -132,7 +131,7 @@ export default function Footer() {
         </div>
 
         <div className="container-x flex flex-col items-center justify-between gap-3 border-t border-white/10 py-6 pb-20 text-sm text-white/50 sm:flex-row md:pb-6">
-          <p>© 2026 Janz Performance</p>
+          <p>© {new Date().getFullYear()} Janz Performance</p>
           <div className="flex gap-5">
             <a href={jf("/privacy")} className="hover:text-white">Privacy notice</a>
             <a href={jf("/contact-us")} className="hover:text-white">Contact</a>

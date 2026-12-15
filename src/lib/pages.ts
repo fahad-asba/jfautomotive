@@ -19,7 +19,7 @@ export type SimplePage = { title: string; intro: string[]; img: string | null; a
 
 export const servicesIndex = {
   "title": "Our services",
-  "intro": "From everyday and fleet servicing to tyres, Autel diagnostics, repairs, performance upgrades and custom fabrication — everything is done properly, with clear advice and no upselling. Based in Smallfield, near Horley and Gatwick."
+  "intro": "Everyday servicing and repairs, fleet maintenance, and performance, track and fabrication work, for all makes and models including Class 7 commercial vehicles, electric and hybrid. Everything is done properly, with clear advice and no upselling. Based in Smallfield, near Horley and Gatwick."
 };
 
 export const servicePages: ServicePage[] = [
@@ -283,7 +283,7 @@ export const servicePages: ServicePage[] = [
   },
   {
     "slug": "car-servicing",
-    "title": "Car servicing",
+    "title": "Car & van servicing",
     "summary": "Manufacturer-spec interim, full and major servicing for everyday and performance cars. Honest work, no upselling, done properly.",
     "intro": [
       "Regular servicing keeps your car reliable and helps catch wear before it becomes an expensive repair. We service everyday cars, family vehicles and performance cars to the correct schedule, using good-quality parts and fluids. We won't add work you don't need."
@@ -513,7 +513,7 @@ export const servicePages: ServicePage[] = [
   },
   {
     "slug": "vehicle-diagnostics",
-    "title": "Car diagnostics & fault finding",
+    "title": "Diagnostics & electrical fault finding",
     "summary": "Car diagnostics and fault finding in Smallfield, near Horley and Gatwick. High-end Autel scanning for warning lights, electrical, DPF and AdBlue faults.",
     "intro": [
       "Modern vehicles need more than a basic code reader. Our high-end Autel diagnostic system gives us broad access to vehicle modules, fault codes and live data, helping us investigate warning lights, poor running and electrical faults accurately before recommending a repair."

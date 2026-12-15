@@ -9,7 +9,8 @@ import Faq from "@/components/Faq";
 import { contactPage } from "@/lib/pages";
 
 export const metadata: Metadata = {
-  title: "Contact Us",
+  alternates: { canonical: "/contact-us" },
+  title: "Contact Us: Call, WhatsApp or Visit Our Smallfield Workshop",
   description: "Contact Janz Performance in Smallfield: call 01342 821026, WhatsApp 07985 237398 or email janzperformance@hotmail.com.",
 };
 
